@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>せんせい、あのね。</title>
+<link rel="artifact-thumbnail" href="ogp.png">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAA7UlEQVR4XmNcUWzPQEvAREvDQYAFYkH7fUaq21Sp+J+BgfY+oFcQwcHOKbNwhZV7ThqmFKZ6NGV09wFWZ+IBBNXT3QeY4M+lB3h8wKKngM+DdEim0IyGFeB3OwRA1ODxB83jgOYW4AsiCDizeTaeaDTxTR3EkQxxu3FwPsSNZ9dOhDsWIQhWY1HdissfAxoHv08+RXM4HMB9A1GDB9DcBzS3AF8ytd20gIGB4YR5NSQE9hU2woPCqb8ewoaoGcggIpzRXjZMgDhQm58f7lK4IEEwoHGwkZWboAMhavx/fx2wjEbzIBr6FjAO+dY1AN5KPEdK3kFXAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACrElEQVR4Xu3ZoWpWYRzH8feVmRZ2C5oFiwMtMrCYhsFr0CSILMmCM4hRBZMrxhWDmixmBS3egBaDF2CaoDewA78fHI7PC59PfuDsOXv5/g/81ycHeys4yzmvhSl+HPhx0FMOlIOecqAc9JQD5aCnHCgHPeVg0lb4bp5+X4cnGd/Di3+TP1I58M1BTzlQDnrKgXLQUw6Ug55yoBz0lAPloJcu3kIfXr4KTy7s5r27Cz9xtfoPb2PeaxorGCv0lAPloKccKAc95UA56CkHykFPOVAOejMv3uZd/Gy6TX8bxgrGCj3lQDnoKQfKQU85UA56yoFy0FMOJs28W1nen28/ln9oaOvyhfDkmJQD3xz0lAPloKccKAc95UA56CkHykFPOVAOeuMu3kbeqIXCKwy7nzNWMFboKQfKQU85UA56yoFy0FMOlIOecqAc9MZdvIW+vD8OTy5vd//O8g+dkbGCsUJPOVAOesqBctBTDpSDnnKgHPSUA+WgN+7iLdyoXbl9P7n11zcvkmOh9KHZUvDa4ZPwuQszVjBW6CkHykFPOVAOesqBctBTDpSDnnKgHPTGXbydfv6ZXGfejVoofGh4hWEZKxgr9JQD5aCnHCgHPeVAOegpB8pBTzlQDnrjLt6uv3udXOfT1cPk2McHj5NjoRvPHiUnwysMy1jBWKGnHCgHPeVAOegpB8pBTzlQDnrKgXLQG3fxFvp19Dw5eWlnJzkWCh+66YwVjBV6yoFy0FMOlIOecqAc9JQD5aCnHEwad7fy9vz2pv/fwivcOv095k2VA98c9JQD5aCnHCgHPeVAOegpB8pBTzlQDnrKgXLQUw6Ug55yoBz0lAPloKccKAc95UA56CkHk9YnB3teD2dSDnxz0FMOlIOecqAc9JQD5aCnHCgHPeVAOej9AwtKPW/gBatsAAAAAElFTkSuQmCC">
+<meta name="theme-color" content="#2d4a3a">
+<meta name="description" content="日本の公立小学校で、教師として生きていく。悩み、失敗し、子どもに育てられる教師人生シミュレーションゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="せんせい、あのね。">
+<meta property="og:description" content="日本の公立小学校で、教師として生きていく。悩み、失敗し、子どもに育てられる教師人生シミュレーションゲーム。">
+<meta property="og:image" content="ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="日本の公立小学校を舞台にした教師人生シミュレーションゲームのプロトタイプ。教員採用試験から始まり、正規採用か講師のルートで30人の学級を担任し、1日の流れ・仕事量・児童や保護者や同僚との関係・心の余裕をやりくりする。黒板と座席表をモチーフにした落ち着いた画面で、スマートフォンでも遊べる。学校生活シミュレーション、育成ゲーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 落ち着いた学級日誌。やさしいけれど子ども向けではない。
+   IDEA: 教室の黒板と座席表、職員室の付箋。
+   PICTURE: チョークで書いた日付と場面の黒板、その下に30人の座席表。
+   COLOUR and TYPE: 黒板の深緑、ノートの生成り、赤ペンの朱。Klee One（手書き）＋Zen Kaku Gothic New。
+   LAYOUT: 上に黒板、左に場面と選択肢、右に座席表と心の状態。600px以下は縦積み。 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#121815);--ink:light-dark(#1e2621,#e6ebe5);--mut:light-dark(#6a6657,#9fa89f);--card:light-dark(#fffdf7,#1a221d);--line:light-dark(#e0d7c3,#2c372f);--board:light-dark(#2d4a3a,#22392d);--chalk:#f2efe2;--wood:light-dark(#a8733f,#7a5530);--red:light-dark(#c63f2a,#ff7d63);--blue:light-dark(#2f5d8a,#8fb8e3);--soft:light-dark(#efe7d4,#212b25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:"Klee One","Zen Kaku Gothic New",serif;font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.topin{padding:6px 12px!important;gap:6px!important;flex-wrap:nowrap!important}.brand{font-size:17px!important;white-space:nowrap}#hdr{display:flex;gap:4px;overflow-x:auto;min-width:0}.chip{font-size:12px!important;padding:2px 8px!important}.sndb{background:none;color:inherit;cursor:pointer}.tabs button{min-height:40px!important;padding:6px 12px!important}
+.play{max-width:760px;margin:0 auto}.scene2{position:relative;border:6px solid var(--wood);border-radius:8px;overflow:hidden;line-height:0;background:#000}.scene2 .pxc{width:100%}
+.bdg{position:absolute;top:6px;font:600 13px/1.4 "Klee One",sans-serif;background:#1f3328dd;color:#f2efe2;padding:2px 8px;border-radius:6px}.bdg.l{left:6px}.bdg.r{right:6px}
+.strip{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:left}
+.sb{flex:1;display:grid;gap:2px;font-size:11px;color:var(--mut)}.sb>span{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center}
+.strip i{display:block;height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.strip u{display:block;height:100%;background:var(--board);text-decoration:none}.strip i.n u{background:var(--red)}
+.lvb{display:grid;gap:2px;justify-items:end;width:68px}.lvb b{font:700 16px/1 "Klee One"}.lvb i{width:64px}.lvb u{background:#e0a020!important}.lvb em{font-style:normal;font-size:12px;color:#c08000}
+.hl{margin-top:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:8px 12px;max-height:34vh;overflow:auto;animation:pop .3s ease}
+.act{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.act h2{font-size:19px;margin-bottom:8px}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gb{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;min-height:56px;box-shadow:0 3px 0 var(--ink);transition:transform .05s}
+.gb:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}.gb .ico{grid-row:1/3;background:none}.gb b{font-size:15px;line-height:1.25}.gb small{font-size:11px;color:var(--mut);line-height:1.3}
+.log{margin-top:8px}.log summary{cursor:pointer;font-weight:700}
+#toasts{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:60;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
+.toast{display:flex;gap:10px;align-items:center;background:#fffdf4;color:#1e2621;border:3px solid #e0a020;border-radius:12px;padding:8px 12px;box-shadow:0 6px 18px #0003;font-size:14px;line-height:1.35;animation:tin .35s cubic-bezier(.2,1.6,.4,1),tout .4s ease 2.2s forwards}
+.toast.heart{border-color:#e0574b}.toast.lv{border-color:#4a7fc1;background:#eef5ff}.toast .pxi{background:none}
+@keyframes tin{from{transform:translateY(-14px) scale(.8);opacity:0}}@keyframes tout{to{transform:translateY(-10px);opacity:0}}@keyframes pop{from{transform:scale(.97);opacity:.4}}
+.rb{font:700 22px/1.2 "Klee One";text-align:center;margin:0 0 6px;animation:tin .4s cubic-bezier(.2,1.6,.4,1)}.rb.g{color:#d0402c}.rb.b{color:#4a7fc1}.rb.m{color:var(--mut)}
+.stamp{width:170px;height:170px;margin:6px auto 12px;border:6px solid #d0402c;border-radius:50%;display:grid;place-items:center;color:#d0402c;font:700 26px/1.1 "Klee One";transform:rotate(-12deg);animation:stp .5s cubic-bezier(.2,1.8,.4,1);text-align:center;padding:10px}
+.stamp.hm{font-size:30px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #d0402c}.stamp.ok{border-color:#e08a20;color:#e08a20;font-size:19px}.stamp.tk{border-color:#7b8794;color:#7b8794;font-size:19px}
+@keyframes stp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+.sumg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sumg span{background:var(--soft);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;font-size:14px}.sumg b{font:700 18px/1 "Klee One"}
+.xpl{text-align:center;margin-top:10px;font:700 18px "Klee One";color:#c08000}
+.album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.al{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 2px;display:grid;justify-items:center;gap:1px;font-size:12px}.al .pxi{background:none}.al em{font-style:normal;color:#e0a020;font-size:11px;letter-spacing:-1px}.al i{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:480px){.brand{display:none}}@media(max-width:380px){.album{grid-template-columns:repeat(5,minmax(0,1fr))}.gb small{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--board);color:var(--chalk);border-bottom:6px solid var(--wood)}
+.topin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.brand{font-family:"Klee One";font-size:20px;font-weight:600;margin-right:auto}
+.chip{font-size:13px;padding:2px 10px;border:1px solid #f2efe266;border-radius:99px;white-space:nowrap}
+.tabs{max-width:1180px;margin:auto;display:flex;gap:2px;padding:0 max(3vw,12px);overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;color:#f2efe2bb;padding:8px 14px;min-height:44px;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;border-color:var(--chalk)}
+</style>
+<header class="top"><div class="topin"><span class="brand">せんせい、あのね。</span><span id="hdr"></span></div><nav class="tabs" id="tabs"></nav></header>
+
+<style>
+.wrap{max-width:1180px;margin:auto;padding:18px max(3vw,12px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--board);color:var(--chalk);border:10px solid var(--wood);border-radius:6px;padding:18px 20px 14px;position:relative;box-shadow:0 8px 0 -4px #0002,inset 0 0 60px #0003}
+.board::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:6px;background:#d9cbb0;border-radius:2px}
+.board .d{font-family:"Klee One";font-size:clamp(22px,4vw,34px);line-height:1.2}
+.board .s{font-family:"Klee One";font-size:18px;opacity:.9;margin-top:6px}
+.board .m{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;opacity:.8;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px}
+.card h2{font-size:22px;margin-bottom:8px}.card h3{font-size:18px;margin:12px 0 6px}
+.story p{margin:.4em 0}.story .grow{background:var(--soft);border-left:4px solid var(--red);padding:6px 10px;border-radius:4px;font-family:"Klee One";font-size:17px}
+.les{list-style:none;padding:0;margin:6px 0}.les li{padding:4px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);white-space:nowrap;flex:none}
+.tag.great{background:var(--red);color:#fff}.tag.fail{background:var(--mut);color:var(--bg)}
+.ch{display:grid;gap:8px;margin-top:12px}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px;min-height:44px}
+.btn:hover{background:var(--soft)}.btn small{display:block;color:var(--mut);font-size:13px}
+.btn.pri{background:var(--board);color:var(--chalk);border-color:var(--board);text-align:center;font-weight:700}
+.btn.sel{background:var(--soft);border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sm{font-size:13px;color:var(--mut)}
+.mini{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:36px;font-size:14px}
+.mini:hover{border-color:var(--ink)}.mini.on{background:var(--board);color:var(--chalk);border-color:var(--board)}
+input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);width:100%;max-width:260px}
+</style>
+<div id="toasts"></div><main class="wrap" id="stage"></main>
+
+<style>
+.seats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.seat{position:relative;background:light-dark(#e9dcc0,#3a3226);border:0;border-bottom:4px solid var(--wood);border-radius:4px;padding:8px 2px 6px;font-size:13px;min-height:44px;line-height:1.2;writing-mode:horizontal-tb}
+.seat.k0{opacity:.55}.seat.k2{background:light-dark(#f3e8cf,#4a4030)}
+.seat i{position:absolute;top:3px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.seat b{position:absolute;top:2px;left:4px;font-size:11px;color:var(--blue)}
+.teach{text-align:center;font-size:12px;color:var(--mut);margin-top:6px;border-top:2px solid var(--line);padding-top:4px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--board)}
+.bar.neg span{background:var(--red)}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:center}
+.task .row{justify-content:flex-end}
+.clock{font-family:"Klee One";font-size:30px;line-height:1}
+.over{color:var(--red)}
+.kid{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px}
+.kid button{text-align:left;background:none;border:0;padding:0;font-weight:700;min-height:44px}
+.note{font-size:14px;color:var(--mut)}
+.diary{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:8px 0}
+.diary.grow{border-color:var(--red)}
+.scene{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border:8px solid var(--wood);border-radius:6px;overflow:hidden;background:var(--board);box-shadow:0 6px 0 -2px #0002}
+.scene .board{border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center}.scene .board::after{display:none}
+.pxw{background:#000;line-height:0}.pxc{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+@media(max-width:760px){.scene{grid-template-columns:minmax(0,1fr)}.scene .board{padding:12px 14px}}
+.title .scene{max-width:860px;width:100%;grid-template-columns:minmax(0,1fr)}.title .scene .board{text-align:center;padding:22px 16px}
+.pxi{image-rendering:pixelated;image-rendering:crisp-edges;display:inline-block;vertical-align:middle;background:light-dark(#f3ead6,#2a2620);border-radius:4px}
+.seat .pxi{display:block;margin:0 auto 3px;background:none}.seat span{display:block}
+.lsn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.lc{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--soft);font-size:14px}.lc b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--card);font-size:12px}.lc em{font-style:normal;font-size:12px;color:var(--mut)}
+.lc.great{background:var(--red);color:#fff}.lc.great em{color:#fff}.lc.flow,.lc.unexp{background:light-dark(#dcebd8,#24382b)}.lc.fail{background:light-dark(#e6e1d6,#2b2b28);opacity:.8}
+.obs{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0;color:var(--mut)}.obs b{color:var(--ink)}
+.arc{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}.dots{display:flex;gap:5px;align-items:center;margin-top:3px}.dots i{width:10px;height:10px;border-radius:2px;background:var(--soft);border:1px solid var(--line)}.dots i.on{background:var(--red);border-color:var(--red)}
+.arcnew{display:flex;gap:6px;align-items:center;background:var(--soft);padding:6px 10px;border-radius:8px;font-family:"Klee One";margin:6px 0}
+.stg{width:100%;max-width:420px;border-radius:8px;border:3px solid var(--wood)}.pxrow{justify-content:center}
+.story .grow .pxi{vertical-align:-6px;margin-right:4px}
+.pxrow{display:flex;gap:10px;margin-bottom:10px}.pxrow .pxi{border:2px solid var(--line)}
+.title{display:grid;place-items:center;min-height:70vh;gap:0}
+.title .board{max-width:720px;width:100%;text-align:center;padding:48px 20px}
+.title h1{font-size:clamp(40px,8vw,64px);color:var(--chalk)}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#0007;z-index:50;display:grid;place-items:center;padding:12px}
+.modal{background:var(--card);color:var(--ink);max-width:620px;width:100%;max-height:88vh;overflow:auto;border-radius:12px;padding:20px;border-top:8px solid var(--board)}
+.modal h2{font-size:22px;margin-bottom:8px}
+.modal .res{background:var(--soft);padding:10px 12px;border-radius:8px;margin:10px 0}
+</style>
+<div id="ov"></div>
+
+<script>
+{
+const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
+const WD='日月火水木金土';
+const jd=s=>{const d=D(s);return `${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）`};
+const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const nthMon=(y,m,n)=>{const d=new Date(y,m-1,1);let c=0;for(;;){if(d.getDay()===1&&++c===n)return F(d);d.setDate(d.getDate()+1)}};
+
+/* ---------- データ ---------- */
+const FAM=['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','佐々木','山口','松本','井上','木村','林','斎藤','清水','山崎','森','池田','橋本','阿部','石川','前田','藤田','小川','岡田','後藤','長谷川','村上','近藤','石井','坂本','遠藤','青木','藤井','西村'];
+const TFAM=['大島','今井','三浦','森田','岩崎','菊地','野口','松田','杉山','千葉','原','中島','服部','横山','宮本','大野','北村','安藤','内田','柴田','桑原','平野'];
+const BOY=['蓮','湊','陽翔','悠真','大翔','樹','律','朝陽','颯','蒼','陸','奏太','晴','優斗','健太','翔','大和','碧','海斗','拓海'];
+const GIRL=['陽葵','結菜','凛','芽依','紬','葵','さくら','心春','結衣','美桜','莉子','杏','花','楓','澪','ひなた','七海','彩葉','千尋','詩'];
+const LIKE=['恐竜','サッカー','絵を描くこと','虫','電車','料理','ダンス','カードゲーム','本','工作','動物','野球','ピアノ','宇宙'];
+const HOME={'共働きで帰りが遅い':'家に帰っても、夜まで一人でいることが多いらしい。','祖父母と同居':'おばあちゃんの話をよくする。','ひとり親家庭':'家ではお母さんの手伝いをよくしているらしい。','きょうだいが多い':'弟や妹の面倒を見ているらしい。','最近引っ越してきた':'前の学校の話をときどきする。','習い事が多い':'放課後は毎日習い事で、少し疲れて見える日がある。','下に赤ちゃんが生まれた':'最近、家に赤ちゃんが生まれたらしい。','家業を手伝っている':'休みの日は家のお店を手伝っているらしい。'};
+const PERS={
+ '内気':{soft:.3,explain:.1,strict:-.5,private:.35,wait:.1,note:'人前で話すとき、声がとても小さくなる。',goals:['present','confidence']},
+ '活発':{soft:0,explain:.2,strict:.1,private:.1,wait:-.1,note:'休み時間はいつも真っ先に外へ飛び出していく。',goals:['role','empathy']},
+ '負けず嫌い':{soft:-.1,explain:.3,strict:-.3,private:.2,wait:0,note:'勝ち負けが絡むと顔つきが変わる。',goals:['persist','apology']},
+ '甘えん坊':{soft:.4,explain:0,strict:-.3,private:.3,wait:-.2,note:'何かあると、すぐ先生のそばに来る。',goals:['self','challenge']},
+ 'お調子者':{soft:-.1,explain:.1,strict:.2,private:.15,wait:-.2,note:'みんなを笑わせるのが好き。ときどき行き過ぎる。',goals:['empathy','role']},
+ 'しっかり者':{soft:0,explain:.3,strict:-.1,private:.2,wait:.1,note:'頼まれる前に動いている。少し頑張りすぎかもしれない。',goals:['help','younger']},
+ 'マイペース':{soft:.1,explain:.1,strict:-.2,private:.1,wait:.2,note:'周りがどうであれ、自分の速さで進む。',goals:['self','help']},
+ '繊細':{soft:.3,explain:.1,strict:-.6,private:.25,wait:0,note:'友達のちょっとした一言を、ずっと気にしていることがある。',goals:['confidence','challenge']}};
+const GOALS={
+ study:{c:'学習',t:k=>['体育','音楽','図工','生活'].includes(k.weak)?`${k.n}さんが、苦手な${k.weak}で「できた！」と声を上げた。`:`${k.n}さんが、${k.weak}の問題で「あ、わかった！」と声を上げた。`},
+ study2:{c:'学習',t:k=>`苦手なはずの${k.weak}で、${k.n}さんが自分から手を挙げた。`},
+ present:{c:'学習',t:k=>`${k.n}さんが、初めて自分の考えをみんなの前で発表した。声は少し震えていた。`},
+ challenge:{c:'精神',t:k=>`${k.n}さんが「やってみる」と言って、苦手なことに挑戦した。`},
+ persist:{c:'精神',t:k=>`うまくいかなくても、${k.n}さんは「もう一回」と言った。`},
+ confidence:{c:'精神',t:k=>`${k.n}さんが「わたし、これ得意かも」と小さく笑った。`},
+ self:{c:'生活',t:k=>`言われる前に、${k.n}さんが自分で次の準備を始めていた。`},
+ role:{c:'生活',t:k=>`${k.n}さんが係の仕事を最後まで責任を持ってやり遂げた。`},
+ help:{c:'人間関係',t:k=>`${k.n}さんが、困っている友達にそっと声をかけていた。`},
+ apology:{c:'人間関係',t:k=>`${k.n}さんが、自分から友達に「さっきはごめん」と謝りに行った。`},
+ empathy:{c:'人間関係',t:k=>`${k.n}さんが「あれ、いやだったと思う」と友達の気持ちを口にした。`},
+ younger:{c:'人間関係',t:k=>`${k.n}さんが、1年生に靴箱の場所をやさしく教えていた。`}};
+const PT={
+ '学校を信頼して任せる':{c:.25,d:.1},'学習面を重視する':{c:0,d:.5},'楽しく通えることを重視する':{c:.1,d:.3},'要望が多い':{c:-.1,d:.8},
+ '子どもの話を強く信じる':{c:-.2,d:.6},'学校への関心が薄い':{c:-.3,d:.15},'忙しくて連絡が取りにくい':{c:-.2,d:.2},'協力的だが不安を抱えている':{c:.2,d:.45}};
+const NEEDS={
+ '集中が続きにくい':{hint:'授業の後半になると、手遊びや立ち歩きが増える。',ev:k=>`授業中、${k.n}さんが席を立って窓の外を見ている。周りの子もそわそわし始めた。`},
+ '読み書きに時間がかかる':{hint:'音読で行を飛ばしてしまう。板書を写し終えるのがいつも最後。',ev:k=>`${k.n}さんのノートが、まだ半分も写せていない。休み時間になっても書き続けている。`},
+ '予定の変更が苦手':{hint:'時間割の変更を伝えた日、ずっと落ち着かない様子だった。',ev:k=>`急な時間割変更を伝えた途端、${k.n}さんが「聞いてない！」と机に突っ伏した。`},
+ '音に敏感':{hint:'給食の時間、耳をふさいでいることがある。',ev:k=>`合奏の練習中、${k.n}さんが耳をふさいで教室の隅にしゃがみこんだ。`},
+ '不安が強い':{hint:'朝、教室に入るまでに時間がかかる日がある。',ev:k=>`朝、${k.n}さんが昇降口から動けずにいる。「おなかが痛い」と言う。`}};
+const CT=[
+ {t:'面倒見の良い先輩',coop:75,aff:70,d:'困っていると、何も言わなくても気づいてくれる。'},
+ {t:'教育熱心なベテラン',coop:55,aff:50,d:'授業へのこだわりが強い。話し始めると長い。'},
+ {t:'仕事を人に回しがちな人',coop:25,aff:55,d:'人当たりはいいが、気づくと仕事が回ってきている。'},
+ {t:'不満をよく口にする人',coop:45,aff:50,d:'管理職や保護者への愚痴が多い。でも子どもには優しい。'},
+ {t:'派閥の中心人物',coop:50,aff:45,d:'職員室の空気をつくる人。味方にすると心強い。'},
+ {t:'管理職と近い人',coop:45,aff:45,d:'職員室の話が、なぜか管理職に伝わっている。'},
+ {t:'子ども第一の熱血教師',coop:60,aff:60,d:'放課後も子どもと遊んでいる。会議は苦手そう。'},
+ {t:'自分の仕事に集中する人',coop:25,aff:40,d:'定時にきっちり帰る。仕事は正確。'},
+ {t:'表と裏で態度が違う人',coop:40,aff:60,d:'話しやすい。けれど、どこか本音が見えない。'},
+ {t:'頼りになる同僚',coop:70,aff:60,d:'淡々としているが、聞けば必ず答えてくれる。'},
+ {t:'まじめな新人',coop:60,aff:65,d:'メモをびっしり取る。少し頑張りすぎに見える。'},
+ {t:'元気な新人',coop:55,aff:70,d:'子どもとの距離が近い。職員室ではまだ緊張している。'}];
+const BOSS={'教員を守る':'何かあれば「責任は私が取る」と言ってくれる。','現場の実態に疎い':'悪い人ではないが、新しい取り組みが次々と降ってくる。','トップダウン型':'方針ははっきりしているが、意見を言いにくい。','現場に任せる':'口は出さないが、手も貸さない。','意見を聞いて改善する':'職員の声を聞いて、実際に行事を減らしたこともある。'};
+const BU={'教務':{m:60,r:.05,d:'行事予定・時数管理。突発の依頼もある'},'生徒指導':{m:30,r:.07,d:'校内のトラブル対応に呼ばれることも'},'研究':{m:90,r:0,d:'年間を通して研究推進の資料作り'},'特別支援教育':{m:45,r:.04,d:'支援会議の調整'},'体育':{m:20,r:0,d:'運動会の前に仕事が集中'},'保健':{m:30,r:.04,d:'健康診断・保健指導'},'給食':{m:30,r:0,d:'給食指導・アレルギー確認'},'情報':{m:10,r:.13,d:'「パソコンが動かない」突発的な依頼が多い'},'図書':{m:40,r:0,d:'図書室の運営'},'人権教育':{m:45,r:0,d:'学期ごとの計画と報告'},'防災・安全':{m:45,r:0,d:'避難訓練の計画'}};
+const THEMES=['「自分の考えを伝え合う子」の育成','主体的に学ぶ算数科の授業づくり','ICTを活用した「個別最適な学び」','書く力を育てる国語科の授業'];
+const LET=['さんすうが、すこしすきになったよ。','いっしょにドッジボールしてくれて、うれしかった。','おこられたときはいやだったけど、いまはわかるよ。','せんせいのじゅぎょう、おもしろかった。','らいねんも、ときどきみにきてね。','わたしのはなしを、さいごまできいてくれてありがとう。'];
+const RES={
+ soft:{good:'{X}さんは小さくうなずいて、表情が少しやわらいだ。',surface:'{X}さんは「うん」と言ったが、どこか上の空だった。',bad:'{X}さんは「別に」とだけ言って、目をそらした。'},
+ explain:{good:'{X}さんは理由を聞いて、「そっか」と納得した顔をした。',surface:'{X}さんは黙って聞いていた。わかったのかどうか、読み取れない。',bad:'{X}さんは「でも」と言いかけて口を閉じた。納得していないのは明らかだった。'},
+ strict:{good:'{X}さんは「…はい」と姿勢を正した。その後の行動は変わった。',surface:'{X}さんはその場では静かになった。ただ、納得したかどうかはわからない。',bad:'{X}さんの顔がこわばった。その日は一日、目を合わせてくれなかった。'},
+ private:{good:'二人きりになると、{X}さんはぽつぽつと話し始めた。',surface:'{X}さんは「だいじょうぶ」と繰り返した。本当にだいじょうぶなのだろうか。',bad:'呼ばれたことを気にして、{X}さんは周りの目をうかがっていた。'},
+ wait:{good:'少し時間をおくと、子どもたちは自分たちで話をつけたようだった。',surface:'表面上は、何も起きていないように見える。',bad:'様子を見ているうちに、{X}さんの表情はさらに曇っていった。'},
+ parent:{good:'{X}さんの保護者は「家でも話してみます」と言ってくれた。',surface:'保護者は「わかりました」と言ったが、温度差を感じた。',bad:'保護者は「うちの子が悪いということですか」と強い口調になった。'},
+ team:{good:'学年で情報を共有し、複数の目で{X}さんを見守ることになった。',surface:'学年会で話題にしたが、それぞれ忙しく具体策までは決まらなかった。',bad:'話しているうちに「担任がしっかりしないと」という空気になってしまった。'}};
+const LT={great:'子どもたちの目の色が変わった。チャイムが鳴っても誰も片付けようとしない。',flow:'子どもたちが夢中になって取り組んだ。',unexp:'{K}さんの一言から、予想外の方向に話が広がった。',flat:'目標は達成できた。ただ、教室は静かだった。',fail:'説明がうまく伝わらない。首をかしげる顔が多かった。'};
+const LTAG={great:'手応え',flow:'夢中',unexp:'予想外',flat:'淡々',fail:'伝わらず'};
+const SUBJ=['国語','算数','理科','社会','体育','音楽','図工'];
+const APN={soft:'優しく声をかける',explain:'理由を説明する',strict:'強く注意する',private:'個別に話す',wait:'様子を見る',parent:'保護者と連携する',team:'学年・同僚と相談する'};
+
+let S=null;
+const K=()=>S.kids;
+const mc=()=>{for(const k in S.M)S.M[k]=cl(S.M[k])};
+const diary=(t,c='')=>{S.diary.unshift({d:S.date,t,c});if(S.diary.length>400)S.diary.pop()};
+const say=t=>S.today.push(t);
+
+/* ---------- 新規ゲーム ---------- */
+function newGame(){
+ S={v:1,phase:'create',tab:'today',date:'2026-07-20',T:{fam:'春野',giv:'あおい',strong:[],weak:'',char:'頑張りすぎ',view:'寄り添う',skill:{},route:null,yrs:0,ex:{w:48,i:44,l:44},study:0,passed:false,taught:0,parentN:0,shoninken:false},
+  M:{yoyu:75,hirou:15,manzoku:50,koritsu:30,muryoku:15,yarigai:55,stress:15},L:{friend:65,family:65,hobby:50},
+  q:[],today:[],diary:[],unseen:[],tasks:[],done:{},yr:null,round:0,picks:[],auto:0,tid:1};
+}
+function subjList(g){return g<=2?['国語','算数','生活','体育','音楽','図工']:SUBJ}
+function sk(s){const k=S.T.skill;return s==='生活'?(k.理科+k.社会)/2:s==='道徳'?k.国語:s==='総合'?k.社会:s==='外国語'?k.国語-5:k[s]}
+function genKids(){
+ const g=S.cls.grade,fams=shuf(FAM).slice(0,30),subs=subjList(g),ks=[];
+ for(let i=0;i<30;i++){
+  const sex=i%2?'m':'f',pers=pick(Object.keys(PERS)),strong=pick(subs),weak=pick(subs.filter(s=>s!==strong));
+  const k={id:i,n:fams[i],g:pick(sex==='m'?BOY:GIRL),sex,pers,strong,weak,like:pick(LIKE),home:pick(Object.keys(HOME)),needs:null,
+   parent:{type:pick(Object.keys(PT)),trust:ri(45,62)},esteem:ri(25,80),safe:ri(45,70),trust:ri(38,55),hurt:0,know:[],ev:0,focus:false,support:0,flag:'',esc:0,
+   goals:[...PERS[pers].goals,pick(['study','study2'])].map(x=>({k:x,p:R()*.35,done:false,seen:false}))};
+  if(pers==='内気'&&R()<.5)k.goals[2].k='present';
+  ks.push(k)}
+ shuf([...Array(30).keys()]).slice(0,ri(3,5)).forEach(i=>ks[i].needs=pick(Object.keys(NEEDS)));
+ const rel=[...Array(30)].map(()=>Array.from({length:30},()=>ri(-15,15)));
+ for(let i=0;i<30;i++){rel[i][i]=0;shuf([...Array(30).keys()].filter(j=>j!==i&&(ks[j].sex===ks[i].sex||R()<.15))).slice(0,ri(1,3)).forEach(j=>{rel[i][j]=ri(40,85);if(R()<.7)rel[j][i]=ri(20,80)})}
+ S.kids=ks;S.rel=rel;
+}
+function genSchool(keepStaff){
+ const size=R()<.5?'小規模校':'大規模校',town=pick(['みどり野','さくら川','東ひばり','青葉台','かえで']);
+ const nC=size==='小規模校'?6:11;
+ const staff=shuf(TFAM).slice(0,nC+2);
+ const ord=shuf([...Array(10).keys()]);const cols=staff.slice(0,nC).map((n,i)=>{const t=ord[i%ord.length],c=CT[t];return{n,t,role:'担任',aff:cl(c.aff+ri(-10,10)),trust:ri(35,50),view:ri(20,80),coop:cl(c.coop+ri(-10,10)),infl:ri(20,80),met:0}});
+ const sh=shuf(cols);sh[0].role='学年主任';sh[1].role='特別支援教育コーディネーター';sh[2].role='養護教諭';if(sh[3])sh[3].role='研究主任';
+ const bus=shuf(Object.keys(BU)).slice(0,size==='小規模校'?3:1);
+ S.sc={name:`${town}市立${town}小学校`,size,cpg:size==='小規模校'?1:ri(2,4),cols,boss:{n:staff[nC],style:pick(Object.keys(BOSS)),trust:50},vice:staff[nC+1],bu:bus,research:{theme:pick(THEMES),y:ri(1,3),mood:pick(['全体で協力','一部の先生だけが熱心','形式的になりがち'])}};
+}
+function genTT(g){const base=g<=2?['国語','算数','生活','生活','体育','音楽','図工','道徳']:['国語','算数','理科','社会','体育','音楽','図工','道徳','総合'];if(g>=5)base.push('外国語');
+ const tt={};[1,2,3,4,5].forEach(w=>{const n=g<=2?(w===3?4:5):(w===3||w===5?5:6);tt[w]=shuf(['国語','算数',...Array.from({length:n-2},()=>pick(base))])});return tt}
+
+/* ---------- 保存 ---------- */
+const KEY='sensei-anone-v1';
+function save(){try{const c={...S,q:[],auto:0};localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
+
+/* ---------- 暦 ---------- */
+const YD=md=>(md<'04'?`${S.Y+1}-${md}`:`${S.Y}-${md}`);
+function hol(){const y=S.Y;return new Set([`${y}-04-29`,`${y}-05-03`,`${y}-05-04`,`${y}-05-05`,`${y}-05-06`,nthMon(y,7,3),nthMon(y,9,3),`${y}-09-23`,nthMon(y,10,2),`${y}-11-03`,`${y}-11-23`,nthMon(y+1,1,2),`${y+1}-02-11`,`${y+1}-02-23`,`${y+1}-03-20`])}
+function kind(d){const y=S.Y;
+ if(d>`${y+1}-03-24`)return 'yearend';
+ if(d>`${y}-07-20`&&d<`${y}-09-01`)return 'summer';
+ if(d>`${y}-12-24`&&d<`${y+1}-01-08`)return 'winter';
+ const w=D(d).getDay();if(w===0||w===6)return 'weekend';if(hol().has(d))return 'holiday';return 'school'}
+function termName(){const d=S.date,y=S.Y;return d<=`${y}-07-20`?'1学期':d<=`${y}-12-24`?'2学期':'3学期'}
+
+/* ---------- 心の状態 ---------- */
+const MN={yoyu:'心の余裕',hirou:'体の疲れ',manzoku:'仕事への満足',yarigai:'やりがい',koritsu:'孤立感',muryoku:'無力感',stress:'人間関係の負担'};
+const NEG=['hirou','koritsu','muryoku','stress'];
+function mood(){const m=S.M;
+ if(m.hirou>80&&m.yoyu<25)return '限界が近い。朝、起き上がるのがつらい。';
+ if(m.yoyu<30)return '余裕がない。小さなことにイライラしてしまう。';
+ if(m.hirou>65)return '体が重い。週末が待ち遠しい。';
+ if(m.koritsu>65)return '職員室で、ひとりきりのような気がする。';
+ if(m.muryoku>60)return '何をしても変わらない気がしてしまう。';
+ if(m.yarigai>70&&m.yoyu>50)return '忙しいけれど、この仕事が好きだと思える。';
+ if(m.yoyu>65)return '気持ちに余裕がある。子どもの声がよく聞こえる。';
+ return 'なんとかやれている。';}
+function pendingMin(){return S.tasks.reduce((a,t)=>a+t.cost,0)}
+
+/* ---------- 業務 ---------- */
+function addTask(kind,label,cost,due,extra={}){const t={id:S.tid++,kind,label,cost,due,...extra};S.tasks.push(t);return t}
+function markTask(){let t=S.tasks.find(t=>t.kind==='mark');if(!t)t=addTask('mark','丸つけ・ノート点検',0,null);return t}
+function reduceTop(min){const ts=S.tasks.slice().sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);let r=min;for(const t of ts){if(r<=0)break;const u=Math.min(r,t.cost);t.cost-=u;r-=u;if(t.cost<=0)finishTask(t,'full',true)}}
+function finishTask(t,mode,silent){S.tasks=S.tasks.filter(x=>x!==t);if(!silent){sfx('tick');gainXP(3)}
+ if(t.kind==='mark'){if(mode!=='min')K().forEach(k=>k.ev++)}
+ if(t.kind==='case'&&t.kid!=null){const k=K()[t.kid];k.support++;if(!silent)say(`${k.n}さんについて校内で話し合い、支援の方針を決めた。`)}
+ if(t.kind==='report'){S.yr.reportMin=(S.yr.reportMin||0)+(mode==='min'?1:0);K().forEach(k=>k.ev=Math.floor(k.ev/3));if(!silent)say('通知表を書き上げた。30人分の所見を書き終えたとき、外は真っ暗だった。');S.lastReport=mode}
+ if(t.kind==='research')S.researchPrep=mode==='min'?.4:1;
+ if(t.kind==='event')S.eventPrep=mode==='min'?.5:1;
+ if(t.kind==='bun'&&mode==='min'&&R()<.3){const c=pick(S.sc.cols);c.trust-=3}
+}
+function overdue(){const tom=add(S.date,1);
+ for(const t of S.tasks.slice()){if(!t.due||t.due>=tom)continue;
+  if(t.kind==='report'){S.M.hirou+=20;S.M.yoyu-=15;finishTask(t,'min',true);diary('締め切り前夜、日付が変わるまで通知表を書いた。所見は、思うように書けなかった。');continue}
+  S.tasks=S.tasks.filter(x=>x!==t);
+  if(t.kind==='office'){S.sc.boss.trust-=4;S.M.stress+=3;diary(`「${t.label}」が期限に間に合わず、教頭先生から催促された。`)}
+  else if(t.kind==='bun'){const c=pick(S.sc.cols);c.trust-=4;S.M.stress+=2;diary(`分掌の仕事「${t.label}」が間に合わなかった。`)}
+  else if(t.kind==='parent'&&t.kid!=null){const k=K()[t.kid];k.parent.trust-=12;diary(`${k.n}さんの保護者への連絡が遅れてしまった。`)}
+  else if(t.kind==='favor'&&t.col!=null){S.sc.cols[t.col].aff-=8;diary(`${S.sc.cols[t.col].n}先生に頼まれていた仕事が間に合わなかった。`)}
+  else if(t.kind==='event'){S.eventPrep=.3;S.M.stress+=3}
+  else if(t.kind==='research'){S.researchPrep=.2}
+  else diary(`「${t.label}」は手をつけられないまま期限を過ぎた。`)}
+ const m=S.tasks.find(t=>t.kind==='mark');if(m&&m.cost>150){K().forEach(k=>k.trust-=.25);if(R()<.15)diary('返せていないノートが山になっている。子どもに「まだ？」と聞かれた。')}
+}
+
+/* ---------- 学年暦 ---------- */
+const SCHED=[
+ ['07-01',()=>addTask('report','1学期の通知表',reportCost(),YD('07-17'))],
+ ['07-08',()=>addTask('office','個人懇談の資料づくり',90,YD('07-14'))],
+ ['09-28',()=>{addTask('event','運動会の準備',200,YD('10-15'));if(S.sc.bu.includes('体育'))addTask('bun','運動会の運営計画（体育）',180,YD('10-12'))}],
+ ['10-01',()=>{if(S.T.route==='講師'&&S.examTaken)examResult()}],
+ ['10-22',()=>addTask('research','研究授業の指導案',220,YD('11-10'))],
+ ['11-04',()=>addTask('event','学習発表会の準備',180,YD('11-19'))],
+ ['12-03',()=>addTask('report','2学期の通知表',reportCost(),YD('12-21'))],
+ ['03-01',()=>addTask('report','3学期の通知表と指導要録',reportCost()+120,YD('03-17'))]];
+const SPECIAL=[['04-23','sankan'],['07-14','kondan'],['10-16','undokai'],['11-11','kenkyu'],['11-20','happyo']];
+function reportCost(){return K().reduce((a,k)=>a+6+Math.max(0,8-k.ev)*2,0)}
+
+/* ---------- 子どものシミュレーション ---------- */
+function bestFriend(k){let b=null,v=30;S.rel[k.id].forEach((x,j)=>{if(j!==k.id&&x>v){v=x;b=j}});return b}
+function unequal(){for(let n=0;n<60;n++){const a=ri(0,29),b=ri(0,29);if(a!==b&&S.rel[a][b]>35&&S.rel[b][a]<20)return[a,b]}for(let n=0;n<40;n++){const a=ri(0,29),b=ri(0,29);if(a!==b&&S.rel[a][b]<-5)return[a,b]}return null}
+function grow(k,g,p){g.done=true;const seen=R()<p;g.seen=seen;const t=GOALS[g.k].t(k);k.esteem=cl(k.esteem+5);
+ if(seen){(S.bub=S.bub||{})[k.id]='star';if(S.dc)S.dc.grow++;gainXP(25);toast(`${kidImg(k,28)}<span><b>成長を見届けた！</b><br>${esc(k.n)}さん　★${albumN()}/${albumT()}</span>`,'star');say(`<p class="grow">${kidImg(k,24)} ${t}</p>`);diary(t,'grow');S.M.yarigai+=5;S.M.muryoku-=2;S.yr.gs.push({id:k.id,t})}
+ else{S.unseen.push({id:k.id,t});S.yr.gu++}}
+function simKids(){
+ const ks=K();
+ for(let n=0;n<30;n++){const i=ri(0,29),j=ri(0,29);if(i!==j)S.rel[i][j]=cl(S.rel[i][j]+ri(-5,5),-100,100)}
+ ks.forEach(k=>{k.trust=cl(k.trust);k.safe=cl(k.safe+(k.hurt>0?-.3:.1));
+  k.esteem=cl(k.esteem+(k.trust-50)/250+(k.hurt>2?-.4:0)+(R()-.5)*.8);
+  k.goals.forEach(g=>{
+   if(g.done){if(k.esteem<28&&R()<.01){g.done=false;g.p=.55;if(k.know.length>2){say(`最近、${k.n}さんがまた以前のように戻ってしまった気がする。`);diary(`${k.n}さん、できるようになったことが、またできなくなっている。成長は一直線ではない。`)}}return}
+   if(['study','study2','present'].includes(g.k))return;
+   g.p+=.003+k.trust/100*.006+(k.focus?.007:0)+k.support*.004+R()*.006+(k.esteem-50)/100*.004;
+   if(g.p>=1)grow(k,g,S.obs.has(k.id)?.85:.15+k.know.length*.04)})});
+ ks.forEach(k=>{if(k.hurt>0&&R()<.04)k.hurt--});
+ if(R()<.15){const p=unequal();if(p){const b=ks[p[1]];b.hurt+=1;b.safe=cl(b.safe-2);S.hid.push(p)}}
+ ks.forEach(k=>{if(k.hurt>=7&&!k.esc){k.esc=1;S.q.push(evRefusal(k))}});
+}
+function reveal(k,pool){const all=['pers','strong','weak','like','friend',...(k.needs?['needs']:[])];const c=(pool||all).filter(x=>!k.know.includes(x));k.ev++;S.obs.add(k.id);if(!c.length)return null;const x=pick(c);k.know.push(x);if(S.dc){S.dc.find=(S.dc.find||0)+1;gainXP(2)}return x}
+function noteText(k,x){switch(x){case'pers':return PERS[k.pers].note;case'strong':return `${k.strong}の時間は表情が明るい。`;case'weak':return `${k.weak}になると手が止まりがち。`;case'like':return `${k.like}の話になると止まらない。`;
+ case'friend':{const f=bestFriend(k);return f!=null?`${K()[f].n}さんとよく一緒にいる（最近の様子）。`:'特定の友達と一緒にいる様子はあまり見ない。'}
+ case'needs':return NEEDS[k.needs].hint;case'home':return HOME[k.home];case'parent':return `保護者は「${k.parent.type}」という印象。`;case'hurt':return '表情が硬い日がある。何かを我慢しているのかもしれない。'}return ''}
+function observe(n,p=.6){const ks=shuf(K()).sort((a,b)=>a.know.length-b.know.length).slice(0,n+3);const out=[];
+ shuf(ks).slice(0,n).forEach(k=>{S.obs.add(k.id);k.ev++;if(k.hurt>=2&&!k.know.includes('hurt')&&R()<.5){k.know.push('hurt');k.flag='気になる';out.push(ochip(k,noteText(k,'hurt')));(S.bub=S.bub||{})[k.id]='dots';return}
+  if(R()<p){const x=reveal(k);if(x)out.push(ochip(k,noteText(k,x)))}});return out}
+function ochip(k,t){return `<div class="obs">${kidImg(k,22)}<span><b>${esc(k.n)}</b> ${t}</span></div>`}
+
+/* ---------- 授業 ---------- */
+function lesson(s,i){
+ const q=sk(s)/100*.35+S.prep*.3+cl(S.cls.mood+S.dayMood)/100*.2+(1-S.M.hirou/100)*.15+(R()-.5)*.38+(S.qBoost||0);
+ let c;if(q>.84&&R()<.05)c='great';else if(q>.71)c=R()<.65?'flow':'unexp';else if(q>.45)c='flat';else c='fail';
+ S.cls.mood=cl(S.cls.mood+{great:2,flow:.3,unexp:.3,flat:-.2,fail:-1}[c]);
+ const tk=SUBJ.includes(s)?s:s==='生活'?pick(['理科','社会']):s==='総合'?'社会':'国語';S.T.skill[tk]=cl(S.T.skill[tk]+(c==='great'?.3:c==='fail'?.1:.02));
+ S.yr.les[c]++;S.T.taught++;
+ if(c==='great'){S.M.yarigai+=4;S.M.manzoku+=3;gainXP(15);toast(`<b>手応えのある授業！</b><br>${i+1}時間目 ${s}`,'star');diary(`${s}の授業に手応えがあった。こんな授業は年に何回あるだろう。`,'grow')}else if(c==='fail'){S.M.manzoku-=1.5;S.M.muryoku+=1}
+ K().forEach(k=>{if(k.weak!==s&&!(k.needs&&R()<.3))return;k.goals.forEach(g=>{if(g.done||!['study','study2','present'].includes(g.k))return;if(g.k==='present'&&!['国語','道徳','社会','総合'].includes(s))return;
+  g.p+=(q-.35)*.12+(k.support*.03)+(k.focus?.02:0);if(g.p>=1)grow(k,g,.7)})});
+ const kk=pick(K());if(c==='great'||c==='unexp')(S.bub=S.bub||{})[kk.id]=c==='great'?'star':'bang';return{c,s,i,kk}}
+function lessons(a,b){const tt=S.tt[D(S.date).getDay()]||[];const L=tt.slice(a,b);if(!L.length)return '';const rs=L.map((s,i)=>lesson(s,a+i)),top=rs.find(x=>x.c==='great')||rs.find(x=>x.c==='unexp')||rs.find(x=>x.c==='fail');
+ return `<div class="lsn">${rs.map(x=>`<span class="lc ${x.c}"><b>${x.i+1}</b>${x.s}<em>${LTAG[x.c]}</em></span>`).join('')}</div>${top?`<p class="sm">${top.i+1}時間目 ${top.s}：${LT[top.c].replace('{K}',top.kk.n)}</p>`:''}`}
+
+/* ---------- 1日の流れ ---------- */
+function startDay(){
+ S.needStart=false;S.today=[];S.obs=new Set();S.hid=[];S.step='morning';S.ot=0;S.rest=0;S.qBoost=0;S.special=null;S.prepDone=false;S.dayMood=ri(-15,10);
+ S.prep=S.prepNext??.15;if(S.prep<.6&&S.prepBank>0){S.prep=.6;S.prepBank--;}S.prepNext=null;
+ const w=D(S.date).getDay();
+ for(const [md,f] of SCHED){const key=S.Y+md;if(!S.done[key]&&S.date>=YD(md)){S.done[key]=1;f()}}
+ for(const [md,s] of SPECIAL){const key=S.Y+s;if(!S.done[key]&&S.date>=YD(md)){S.done[key]=1;S.special=s}}
+ markTask().cost+=15;
+ if(w===1&&S.T.role==='学年主任')addTask('bun','学年主任：学年会の準備と取りまとめ',40,add(S.date,2));
+ if(w===1&&S.T.kenkyu&&D(S.date).getDate()<=7)addTask('bun','研究主任：研究推進の資料づくり',90,add(S.date,7));
+ if(w===1){addTask('office','学級通信・学級事務',35,add(S.date,4))}
+ const dd=D(S.date).getDate();
+ S.sc.bu.forEach(b=>{const B=BU[b];if(w===1&&(dd<=7||(dd>=15&&dd<=21))&&B.m)addTask('bun',`${b}：定例の仕事`,B.m,add(S.date,7));if(R()<B.r)addTask('bun',`${b}：急ぎの依頼`,ri(15,35),add(S.date,1))});
+ S.bub={};S.dc={grow:0,good:0,bad:0,xp:0};S.mark=0;simKids();arcTerm();arcDue();
+ if(S.T.shoninken&&w===2&&Math.floor(D(S.date).getDate()/7)%2===0)S.special=S.special||'shoninken';
+ render();
+}
+function head(){return S.special==='undokai'?'運動会':S.special==='happyo'?'学習発表会':S.special==='sankan'?'授業参観':S.special==='kenkyu'?'研究授業の日':S.special==='kondan'?'個人懇談':S.special==='shoninken'?'初任者研修（午後・校外）':''}
+function doMorning(c){
+ if(c==='greet'){const o=observe(3,.5);o.forEach(x=>say(x));K().forEach(k=>{if(R()<.15)k.trust+=.5});anone()}
+ else if(c==='desk'){reduceTop(25);say('職員室で事務をこなした。子どもたちの登校は、窓越しに見えただけだった。')}
+ else if(c==='prep'){S.prep=Math.min(1,S.prep+.25);S.M.hirou+=3;say('早めに出勤して、今日の授業の流れを確認した。')}
+ S.qBoost=S.special==='kenkyu'?(S.researchPrep||.3)*.25:S.special==='sankan'?-.03:0;
+ if(S.special==='undokai'){specialDay('undokai');return}
+ if(S.special==='happyo'){specialDay('happyo');return}
+ 
+ if(S.special==='kenkyu'){say('<b>研究授業</b>　教室の後ろに、校内の先生たちがずらりと並んだ。指導案を持つ手が汗ばむ。');S.sc.cols.forEach(c=>{c.trust+=(S.researchPrep||.3)*4;c.met++});S.T.skill.国語+=1;diary('研究授業をした。協議会で、思いがけず褒められた点と、痛いところを突かれた点があった。','grow')}
+ say(lessons(0,2));
+ if(S.special==='sankan')parentsWatch();
+ S.step='break';maybe('morning');render()}
+function anone(){const c=K().filter(k=>k.trust>52);if(!c.length||R()<.4)return;const k=pick(c);const x=reveal(k,['home','like','friend']);
+ if(x){(S.bub=S.bub||{})[k.id]='heart';gainXP(4);toast(`${kidImg(k,28)}<span><b>「せんせい、あのね」</b><br>${esc(k.n)}さんが話しかけてきた</span>`,'heart');say(`<p class="grow">${kidImg(k,24)} 「せんせい、あのね。」${k.n}さんが話しかけてきた。<br><span class="sm">${noteText(k,x)}</span></p>`);S.M.yarigai+=2;k.trust+=1}}
+function doBreak(c){
+ if(c==='play'){S.M.hirou+=3;S.cls.mood+=2;shuf(K()).slice(0,8).forEach(k=>k.trust+=1.2);observe(2,.5).forEach(x=>say(x));say('校庭で子どもたちと鬼ごっこをした。息が上がった。');if(R()<.35)S.q.push(evGray())}
+ else if(c==='watch'){observe(4,.7).forEach(x=>say(x));say('少し離れたところから、子どもたちの関係を眺めた。');if(R()<.5)S.q.push(evGray())}
+ else if(c==='talk'){pickKid('中休みに、誰と話しますか？',k=>{talk(k);S.step='lunch';say(lessons(2,4));maybe('break');render()});return}
+ else if(c==='desk'){reduceTop(20);say('職員室に戻って丸つけをした。校庭の声が遠くに聞こえた。')}
+ S.step='lunch';say(lessons(2,4));maybe('break');render()}
+function talk(k){const x=reveal(k,['home','like','friend','pers',...(k.needs?['needs']:[])]);const r=react(k,'private',0);k.trust+=r==='good'?4:r==='bad'?-2:1;
+ if(k.hurt>=2&&r!=='bad'){k.know.includes('hurt')||k.know.push('hurt');k.flag='気になる';say(`${k.n}さんと話した。しばらく黙ったあと、「…ほんとは、ちょっといやなことがある」と言った。`);S.q.push(evDisclose(k));return}
+ say(`${k.n}さんと話した。${x?noteText(k,x):'いつもと変わらない様子だった。'}`)}
+function doLunch(c){
+ if(c==='han'){observe(4,.6).forEach(x=>say(x));say('給食の時間、班をまわって話しながら食べた。苦手なおかずを前に固まっている子がいた。')}
+ else if(c==='play'){S.M.hirou+=3;shuf(K()).slice(0,8).forEach(k=>k.trust+=1);S.cls.mood+=2;say('昼休み、ドッジボールに入った。外野から「せんせい本気出して！」と声が飛んだ。');if(R()<.3)S.q.push(evGray())}
+ else if(c==='desk'){reduceTop(30);say('給食を早めに食べ終え、職員室で仕事を進めた。');if(R()<.25)S.q.push(evInjury())}
+ 
+ if(S.special==='shoninken'){say('午後は校外で初任者研修。5・6時間目は補教の先生にお願いした。');const s=pick(SUBJ);S.T.skill[s]+=1.2;S.M.hirou+=4;addTask('office','初任研の報告書',30,add(S.date,3))}
+ else say(lessons(4,6));
+ 
+ S.step='after';S.clock=S.special==='shoninken'?17*60:15*60+45;
+ if(D(S.date).getDay()===3){S.clock+=60;say(D(S.date).getDate()<=7?'<b>校内研究会</b>（60分）。研究テーマ「'+S.sc.research.theme+'」。':'<b>職員会議・学年会</b>（60分）。');if(D(S.date).getDate()<=7)researchMtg()}
+ if(S.special==='kondan'){S.clock=18*60;kondan()}
+ maybe('lunch');render()}
+function researchMtg(){const r=S.sc.research;if(r.mood==='一部の先生だけが熱心'&&R()<.5){addTask('bun','研究部会の資料づくり',45,add(S.date,5));say('<span class="sm">研究主任に資料づくりを頼まれた。</span>')}if(r.mood==='全体で協力'){S.sc.cols.forEach(c=>c.trust+=.5);S.T.skill[pick(SUBJ)]+=.4}}
+function specialDay(s){
+ if(s==='undokai'){const p=S.eventPrep??.4;K().forEach(k=>k.goals.forEach(g=>{if(!g.done&&['challenge','persist','role','help'].includes(g.k))g.p+=.25*p+.1}));
+  say(`<b>運動会</b>　${p>.7?'準備の甲斐あって、競技も係の動きもスムーズだった。':'準備不足で、係の動きに混乱があった。それでも子どもたちは走りきった。'}`);
+  const k=pick(K());say(`<p class="grow">リレーでバトンを落とした${k.n}さんが、泣きながら最後まで走った。ゴールで同じチームの子が迎えに行った。</p>`);diary(`運動会。バトンを落とした${k.n}さんが最後まで走った。`,'grow');S.M.yarigai+=6;S.M.hirou+=10}
+ else{const p=S.eventPrep??.4;K().forEach(k=>k.goals.forEach(g=>{if(!g.done&&['present','confidence','challenge'].includes(g.k))g.p+=.3*p+.1}));
+  say(`<b>学習発表会</b>　${p>.7?'練習を重ねた劇は、子どもたちの声がよく通った。':'練習時間が足りず、台詞が飛んだ場面もあった。'}`);S.M.yarigai+=4;S.M.hirou+=6}
+ K().forEach(k=>k.parent.trust+=1.5);
+ S.step='after';S.clock=16*60;say('片付けを終えると、もう夕方だった。');maybe('lunch');render()}
+function parentsWatch(){const g=S.yr.les;say('<b>授業参観</b>　教室の後ろに保護者がずらりと並んだ。子どもたちはいつもより張り切っていた。');K().forEach(k=>k.parent.trust+=S.cls.mood>55?2:-1);if(R()<.4)S.q.push(evParent(pick(K().filter(k=>PT[k.parent.type].d>.4))||pick(K())))}
+function kondan(){let good=0,bad=0;K().forEach(k=>{const v=k.know.length*6+k.ev*2+k.parent.trust-50+ri(-20,20);if(v>25){k.parent.trust+=6;good++}else if(v<0){k.parent.trust-=4;bad++}});
+ say(`<b>個人懇談</b>　一人15分。${good}人の保護者とは、子どもの話がよく通じた。${bad>5?`${bad}人の保護者には「先生は、うちの子のことをどこまで見てくれているんだろう」という表情が浮かんだ。`:''}`);S.M.hirou+=8;S.T.parentN+=10}
+function doTask(id,mode){const t=S.tasks.find(x=>x.id===id);if(!t)return;
+ if(mode==='ask'){consult(t);return}
+ const c=mode==='min'?Math.ceil(t.cost/2):t.cost,lim=21*60-S.clock;
+ if(c>lim){t.cost-=Math.floor(lim*(mode==='min'?2:1));S.clock=21*60;say(`「${t.label}」を進めたが、終わらなかった。`)}
+ else{S.clock+=c;finishTask(t,mode);say(`「${t.label}」を${mode==='min'?'最低限で済ませた':'終えた'}。`)}
+ render()}
+function consult(t){const cs=S.sc.cols.slice().sort((a,b)=>(b.coop+b.aff)-(a.coop+a.aff));const c=R()<.6?cs[0]:pick(cs);c.met++;S.clock+=10;
+ const v=c.coop/100+c.aff/200+R()*.4-.4;
+ if(v>.35){t.cost=Math.ceil(t.cost*.4);c.aff+=2;S.M.koritsu-=3;say(`${c.n}先生に相談すると、「それ、去年のデータあるよ」と助けてくれた。（残り${t.cost}分）`)}
+ else if(CT[c.t].t==='仕事を人に回しがちな人'&&R()<.6){addTask('favor',`${c.n}先生から頼まれた資料`,40,add(S.date,3),{col:S.sc.cols.indexOf(c)});say(`${c.n}先生に相談したら、逆に別の仕事を頼まれてしまった。`)}
+ else{t.cost=Math.ceil(t.cost*.8);say(`${c.n}先生に相談した。忙しそうで、少しヒントをもらうのが精一杯だった。`)}
+ render()}
+function setPrep(v){const m={full:[90,1],norm:[45,.75],share:[15,.5],none:[0,.15]}[v];
+ if(v==='share'){const lead=S.sc.cols.find(c=>c.role==='学年主任');if(lead&&lead.coop<45&&S.sc.size==='大規模校'){m[1]=.38;say('学年の共有フォルダを開いたが、使えそうな教材は少なかった。前年度の資料で間に合わせた。')}else say(S.sc.size==='大規模校'?'学年で共有している教材を使わせてもらうことにした。':'前年度の資料を引っ張り出して使うことにした。')}
+ else if(v!=='none')say(v==='full'?'明日の授業の教材研究をじっくりした。発問をひとつ、何度も書き直した。':'明日の授業の流れを確認した。');
+ S.clock+=m[0];S.prepNext=m[1];S.prepDone=true;render()}
+function chat(ci){const c=S.sc.cols[ci];c.met++;S.clock+=15;c.aff+=3;S.M.koritsu-=4;
+ if(S.unseen.length&&R()<.5){const u=S.unseen.shift();say(`${c.n}先生「そういえば…」——${u.t}<br><span class="sm">あなたの知らないところで、子どもは育っている。</span>`);diary(`${c.n}先生から聞いた。${u.t}`,'grow');S.M.yarigai+=4}
+ else if(R()<.5){const k=pick(K());const x=reveal(k);say(`${c.n}先生と話した。「${k.n}さん、去年は…」${x?noteText(k,x):'いろいろあった子らしい。'}`)}
+ else say(`${c.n}先生と雑談した。${CT[c.t].d}`);
+ render()}
+function leave(){S.ot=Math.max(0,S.clock-(16*60+45));S.yr.ot+=S.ot;S.step='home';if(S.ot>120)say(`退勤は${hm(S.clock)}。今日も遅くなった。`);{let e=null;const r0=R();if(kouhai()&&r0<.18)e=evKouhai();else if(S.T.role==='学年主任'&&r0<.26)e=evShunin();else if(r0<.5)e=evColleague();if(e)S.q.push(e)}render()}
+function doHome(c){const late=S.clock>20*60;
+ if(c==='rest'){S.rest=12;S.M.yoyu+=2}
+ else if(c==='hobby'){S.rest=late?4:8;S.M.yoyu+=late?2:6;S.L.hobby+=3}
+ else if(c==='work'){reduceTop(60);S.M.hirou+=4;S.rest=0}
+ else if(c==='study'){S.T.study+=1;S.M.hirou+=3;S.rest=2}
+ else if(c==='call'){S.L.friend+=4;S.L.family+=3;S.M.koritsu-=3;S.rest=6}
+ endDay()}
+function endDay(){const M=S.M;
+ M.hirou+=5+S.ot/60*4-S.rest-(S.T.char==='楽天的'?1:0)+(S.T.char==='頑張りすぎ'?1:0);
+ const target=100-M.hirou*.5-Math.min(35,pendingMin()/30)-M.stress*.3-M.koritsu*.2-M.muryoku*.2+M.yarigai*.25+(S.T.char==='楽天的'?6:0);
+ M.yoyu+=(target-M.yoyu)*.25;M.stress-=.4;M.koritsu-=.2;M.muryoku-=.3;M.yarigai-=.3;M.manzoku+=(M.yarigai-50)/100-(pendingMin()>600?.5:0);
+ S.cls.mood+=(55-S.cls.mood)*.2;mc();overdue();
+ if((M.hirou>=90||M.yoyu<=8)&&!(S.lastCrisis&&S.date<add(S.lastCrisis,30))){S.lastCrisis=S.date;S.yr.crisis++;S.crisisDays=2;diary('体調を崩して、2日間休んだ。','');}
+ {const o=kouhai();if(o)o.k.gen=cl(o.k.gen+(R()-.56)*1.4)}
+ if(S.auto>0)S.auto--;
+ const nd=add(S.date,1);if(S.auto>0){advance(nd);return}
+ const d=S.dc||{grow:0,good:0,bad:0,xp:0},sc=d.grow*2+d.good-d.bad+Math.floor((d.find||0)/2)+(S.ot<60?1:0)-(S.ot>180?1:0),st=sc>=4?['はなまる','hm']:sc>=1?['よくできました','ok']:['おつかれさま','tk'];
+ S.q.push({me:1,sum:1,snd:'stamp',title:`今日のまとめ　${jd(S.date)}`,text:'',res:`<div class="stamp ${st[1]}">${st[0]}</div><div class="sumg"><span>★ 見届けた成長<b>${d.grow}</b></span><span>♥ 通じた<b>${d.good}</b></span><span>◎ わかったこと<b>${d.find||0}</b></span><span>… すれ違い<b>${d.bad}</b></span><span>退勤<b>${hm(S.clock)}</b></span></div><div class="xpl">経験値 +${d.xp}　<span class="sm">教師Lv${S.T.lv||1}</span></div>`,then:()=>advance(nd)});render()}
+function advance(d){S.date=d;S.today=[];
+ for(let guard=0;guard<40;guard++){const k=kind(S.date);
+  if(k==='school'&&S.crisisDays>0){S.crisisDays--;S.M.hirou-=25;S.M.yoyu+=10;S.crisisNoted=1;S.date=add(S.date,1);continue}
+  if(k==='school'){S.phase='school';S.needStart=true;save();if(S.crisisNoted){S.crisisNoted=0;S.q.push(evCrisis())}startDay();return}
+  if(k==='weekend'||k==='holiday'){S.phase='weekend';S.wkDays=D(S.date).getDay()===6&&kind(add(S.date,1))==='weekend'?2:1;S.picks=[];S.invite=R()<.35;S.auto=0;save();render();return}
+  if(k==='summer'||k==='winter'){S.phase='vac';S.vac=k;S.picks=[];S.auto=0;if(k==='summer'&&S.T.route==='講師'&&!S.examTaken)examTake();save();render();return}
+  if(k==='yearend'){S.phase='review';S.auto=0;save();render();return}}
+}
+function maybe(step){
+ if(step==='morning'){const n=K().filter(k=>k.needs&&k.support<2);if(n.length&&R()<.12)S.q.push(evNeeds(pick(n)));
+  else if(D(S.date).getDay()===1&&D(S.date).getDate()<=7&&!S.q.length)S.q.push(evSeat());
+  else if(R()<.04){const e=evAlumni();if(e)S.q.push(e)}
+  else if(R()<.05){const k=pick(K().filter(k=>['共働きで帰りが遅い','ひとり親家庭','きょうだいが多い','下に赤ちゃんが生まれた'].includes(k.home))||K());S.q.push(evForget(k))}}
+ if(step==='lunch'&&S.cls.mood<46&&R()<.12)S.q.push(evNoisy());
+ if(step==='lunch'){const pw=K().reduce((a,k)=>a+PT[k.parent.type].d,0)/30;if(R()<.1+pw*.1)S.q.push(evParent(pick(K())))}
+ if(S.q.length)S.auto=0}
+
+/* ---------- 反応 ---------- */
+function react(k,ap,diff=0){let v=(PERS[k.pers][ap]||0)+(k.trust-50)/90+(R()-.5)*.9-diff;
+ if(ap==='parent')v+=(k.parent.trust-50)/100+PT[k.parent.type].c;
+ if(ap==='team')v+=(avgCoop()-50)/100;
+ const res=v>.25?'good':v>-.2?'surface':'bad';RX[k.id]=res;return res}
+function avgCoop(){const c=S.sc.cols.slice().sort((a,b)=>b.aff-a.aff).slice(0,3);return c.reduce((a,x)=>a+x.coop,0)/c.length+(S.T.role==='学年主任'?10:0)}
+function eff(k,r,ap){S.yr.aps[ap]=(S.yr.aps[ap]||0)+1;if(S.dc){if(r==='good')S.dc.good++;if(r==='bad')S.dc.bad++}if(r!=='surface')(S.bub=S.bub||{})[k.id]=r==='good'?'heart':'sweat';if(r==='good'){k.trust+=5;k.safe+=3;S.M.yarigai+=2;S.M.muryoku-=1}else if(r==='bad'){k.trust-=6;S.M.muryoku+=3;S.M.stress+=1}}
+const rt=(ap,r,k)=>RES[ap][r].replaceAll('{X}',k.n);
+
+/* ---------- イベント ---------- */
+const GRAY=[
+ (a,b)=>`休み時間、${a.n}さんが${b.n}さんのことを変なあだ名で呼んで、周りが笑っている。${b.n}さんも笑っているように見える。`,
+ (a,b)=>`移動教室のたびに、${b.n}さんが${a.n}さんの荷物も持っている。${b.n}さんは何も言わない。`,
+ (a,b)=>`${a.n}さんたちのグループで、遊びを決めるのはいつも${a.n}さん。${b.n}さんはずっと後ろについていく。`,
+ (a,b)=>`${a.n}さんと${b.n}さんが言い争っている。「先に言ってきたのはそっち」「そっちが無視した」。どちらにも言い分がありそうだ。`,
+ (a,b)=>`${b.n}さんが「${a.n}さんに無視された」と訴えてきた。${a.n}さんに聞くと「そんなことしてない」と言う。`];
+function evGray(){const p=unequal();if(!p)return evTrouble();const A=K()[p[0]],B=K()[p[1]],sev=cl(B.hurt/6+R()*.6,0,1);
+ const ch=[['wait','少し様子を見る'],['privB',`${B.n}さんに個別に話を聞く`],['explainA',`${A.n}さんに理由を説明して話す`],['strict','その場で強く注意する'],['team','学年の先生に相談する（20分）'],['parent',`${B.n}さんの保護者に連絡する（20分）`]];
+ return{kids:[A.id,B.id],title:'これは、どっち？',text:pick(GRAY)(A,B),ch:ch.map(([k,t])=>({t,f:()=>resGray(A,B,sev,k)}))}}
+function resGray(A,B,sev,key){let o=[];
+ if(key==='wait'){const r=sev<.45?'good':sev<.7?'surface':'bad';o.push(rt('wait',r,B));if(r==='good'){o.push('本当に、ただの遊びだったのかもしれない。')}else{B.hurt+=2;S.yr.unres++}eff(B,r,'wait')}
+ if(key==='privB'){const r=react(B,'private',sev*.3);o.push(rt('private',r,B));if(r==='good'){o.push(sev>.5?`「…ほんとは、ちょっといやだった」と${B.n}さんは言った。`:`「ふつうに遊んでるだけだよ」と${B.n}さんは笑った。`);B.hurt=Math.max(0,B.hurt-2);if(sev>.5){B.flag='気になる';B.know.includes('hurt')||B.know.push('hurt')}}eff(B,r,'private')}
+ if(key==='explainA'){const r=react(A,'explain',.1);o.push(rt('explain',r,A));if(r==='good'){B.hurt=Math.max(0,B.hurt-1);S.rel[A.id][B.id]+=5}if(r==='bad'&&R()<.5){B.hurt++;o.push(`あとで${A.n}さんが${B.n}さんに「先生に言ったでしょ」と言っているのが聞こえた。`)}eff(A,r,'explain')}
+ if(key==='strict'){const r=react(A,'strict',.1);o.push(rt('strict',r,A));if(sev<.4){B.trust-=3;o.push(`${B.n}さんが「別にいいのに」と小さくつぶやいた。`)}if(r!=='good'&&R()<.4){S.rel[A.id][B.id]-=15;B.hurt++;o.push('教師が介入したことで、二人の関係が少しぎくしゃくしたように見える。')}else if(r==='good')B.hurt=Math.max(0,B.hurt-1);eff(A,r,'strict')}
+ if(key==='team'){addTask('office',`学年で相談：${B.n}さんのこと`,20,S.date);const r=react(B,'team',sev*.2);o.push(rt('team',r,B));if(r==='good'){B.hurt=Math.max(0,B.hurt-2);S.M.koritsu-=4}eff(B,r,'team')}
+ if(key==='parent'){addTask('parent',`${B.n}さんの保護者へ連絡`,20,add(S.date,1),{kid:B.id});const r=react(B,'parent',.05);o.push(rt('parent',r,B));B.know.includes('parent')||B.know.push('parent');if(r==='good'){B.hurt=Math.max(0,B.hurt-1);B.parent.trust+=4}else if(r==='bad')B.parent.trust-=6;if(R()<.25){A.parent.trust-=6;o.push(`数日後、${A.n}さんの保護者から「うちの子だけが悪者にされている」と電話があった。`)}eff(B,r,'parent')}
+ return o.join('<br>')}
+function evTrouble(){const k=pick(K());return{kids:[k.id],title:'休み時間のできごと',text:`${k.n}さんが、友達のボールを取って逃げている。追いかけている子は半分泣いている。`,ch:[['strict','強く注意する'],['explain','理由を説明して返させる'],['soft','優しく声をかけて間に入る'],['wait','少し様子を見る']].map(([ap,t])=>({t,f:()=>{const r=react(k,ap,0);eff(k,r,ap);return rt(ap,r,k)+(ap==='wait'&&r!=='good'?'<br>結局、泣いている子のほうが先生に呼ばれた形になってしまった。':'')}}))}}
+function evInjury(){const k=pick(K());return{kids:[k.id],title:'職員室に電話',text:`昼休み、${k.n}さんが鉄棒から落ちて膝をすりむいたと、他の先生から連絡があった。教室に戻ると、${k.n}さんは「だいじょうぶ」と言っている。`,ch:[
+ {t:'保健室に連れていき、保護者に一報を入れる（15分）',f:()=>{addTask('parent',`${k.n}さんのけがの連絡`,15,S.date,{kid:k.id});k.parent.trust+=3;return '保健室で手当てしてもらい、家庭にも電話で伝えた。「わざわざありがとうございます」と言われた。'}},
+ {t:'本人が大丈夫と言うので、様子を見る',f:()=>{if(PT[k.parent.type].d>.45&&R()<.5){k.parent.trust-=12;S.M.stress+=4;return `夜、${k.n}さんの保護者から電話。「なぜ連絡をくれなかったんですか。」言葉に詰まった。`}return '帰りの会のころには、もう走り回っていた。'}}]}}
+function evDisclose(k){return{kids:[k.id],title:`${k.n}さんの話`,text:`${k.n}さんが、友達との関係で嫌な思いをしているらしい。詳しくは話したがらない。`,ch:[['private','もう少し時間をとって話を聞く'],['team','学年の先生に共有して、複数の目で見る'],['parent','保護者に連絡して家での様子も聞く'],['wait','本人の気持ちを尊重して、今は見守る']].map(([ap,t])=>({t,f:()=>{const r=react(k,ap,.1);eff(k,r,ap);if(r==='good')k.hurt=Math.max(0,k.hurt-3);if(ap==='team')addTask('office',`学年で共有：${k.n}さん`,20,S.date);if(ap==='parent')addTask('parent',`${k.n}さんの保護者へ連絡`,20,add(S.date,1),{kid:k.id});return rt(ap,r,k)+(r!=='good'?'<br>解決したとは言えない。でも、話してくれたこと自体に意味があったと思いたい。':'')}}))}}
+function evRefusal(k){S.yr.unres++;return{kids:[k.id],title:'朝の電話',text:`${k.n}さんの保護者から電話。「朝、学校に行きたくないと泣いています。何かあったんでしょうか。」<br><span class="sm">思い当たることが${k.know.includes('hurt')?'ある':'すぐには浮かばない'}。</span>`,ch:[
+ {t:'放課後、家庭訪問をする（60分）',f:()=>{addTask('parent',`${k.n}さんの家庭訪問`,60,S.date,{kid:k.id});const r=react(k,'parent',.1);eff(k,r,'parent');S.M.muryoku+=4;if(r!=='bad')k.hurt=Math.max(0,k.hurt-3);return '家で話を聞くと、少しずつ友達とのことを話してくれた。気づけなかったことが悔しい。'+(r==='bad'?'<br>保護者は「学校は何を見ていたんですか」と言った。':'')}},
+ {t:'学年主任・管理職に報告し、チームで対応する',f:()=>{const r=react(k,'team',0);eff(k,r,'team');k.hurt=Math.max(0,k.hurt-(r==='good'?4:2));S.M.koritsu-=5;return rt('team',r,k)+`<br>${S.sc.boss.n}校長は「${S.sc.boss.style==='教員を守る'?'一人で抱えなくていい':'経緯を文書でまとめておいて'}」と言った。`}},
+ {t:'電話で話を聞き、明日教室で本人と話すと伝える',f:()=>{const r=react(k,'private',.3);eff(k,r,'private');return r==='good'?'翌日、少し遅れて登校してきた。休み時間、ぽつりぽつりと話してくれた。':'翌日も欠席だった。'}}]}}
+function evNeeds(k){return{kids:[k.id],title:'授業中に',text:NEEDS[k.needs].ev(k),ch:[
+ {t:'そっと近づいて個別に声をかける',f:()=>{const r=react(k,'soft',0);eff(k,r,'soft');return rt('soft',r,k)}},
+ {t:'課題の量ややり方を調整する（明日から準備が少し増える）',f:()=>{k.support++;S.prep-=.05;k.know.includes('needs')||k.know.push('needs');return `${k.n}さん用に、やることを小さく区切ったカードを作ることにした。少し表情が軽くなった。`}},
+ {t:'みんなの前で注意する',f:()=>{const r=react(k,'strict',.4);eff(k,r,'strict');return rt('strict',r,k)+'<br>本人が困っていることを、叱ることで解決できるのだろうか。'}},
+ {t:'特別支援教育コーディネーターに相談する（30分）',f:()=>{const c=S.sc.cols.find(c=>c.role==='特別支援教育コーディネーター');addTask('case',`${k.n}さんの支援についてケース会議`,30,add(S.date,5),{kid:k.id});k.know.includes('needs')||k.know.push('needs');S.M.koritsu-=3;return `${c?c.n+'先生':'コーディネーター'}に相談すると「一人で抱えなくていいですよ。校内委員会で一緒に考えましょう」と言ってくれた。`}},
+ {t:'保護者に家での様子を聞いてみる',f:()=>{const t=k.parent.type;k.know.includes('parent')||k.know.push('parent');if(['学習面を重視する','子どもの話を強く信じる','要望が多い'].includes(t)&&R()<.6){k.parent.trust-=6;S.M.muryoku+=3;return '保護者は「家では何も困っていません。学校の環境の問題では？」と言った。家庭と学校で、見えている姿が違う。'}k.parent.trust+=3;return '保護者は「実は家でも気になっていて…」と話してくれた。一緒に考えていくことになった。'}}]}}
+const PMSG={
+ '学習面を重視する':k=>`${k.n}さんの保護者から連絡帳。「最近、宿題が少ないように思います。家でも勉強させたいので、もう少し出していただけませんか。」`,
+ '要望が多い':k=>`${k.n}さんの保護者から電話。「席替えのことで、うちの子は前の席にしてほしいんです。それと、班のメンバーのことなんですが…」`,
+ '子どもの話を強く信じる':k=>`${k.n}さんの保護者から電話。「うちの子が、先生に理由も聞かずに怒られたと言っています。どういうことですか。」`,
+ '楽しく通えることを重視する':k=>`${k.n}さんの保護者から連絡帳。「最近、学校が楽しくないと言っています。何かありましたか。」`,
+ '協力的だが不安を抱えている':k=>`${k.n}さんの保護者から連絡帳。「家で友達のことを話さなくなりました。心配しすぎでしょうか。」`,
+ '学校を信頼して任せる':k=>`${k.n}さんの保護者から連絡帳。「いつもありがとうございます。最近、家で学校の話をよくしてくれます。」`,
+ '学校への関心が薄い':k=>`${k.n}さんの提出物が3週間出ていない。連絡帳に書いても返事がない。`,
+ '忙しくて連絡が取りにくい':k=>`${k.n}さんの集金袋が戻ってこない。電話をかけても留守番電話になる。`};
+function evParent(k){const t=k.parent.type;k.know.includes('parent')||k.know.push('parent');S.T.parentN++;
+ if(t==='学校を信頼して任せる')return{kids:[k.id],title:'連絡帳',text:PMSG[t](k),ch:[{t:'うれしく読んで、短く返事を書く',f:()=>{S.M.yarigai+=6;S.M.manzoku+=3;k.parent.trust+=3;diary(`${k.n}さんの保護者から感謝の言葉。何度も読み返した。`,'grow');return '何気ない一言に、今日一日が救われた気がした。'}}]};
+ const opt=[['phone','電話で丁寧に話す（30分）',30,.15],['note','連絡帳で返事を書く（10分）',10,-.15],['team','学年主任に相談してから返す（20分）',20,.05],['meet','面談の時間をとる（60分）',60,.3]];
+ return{kids:[k.id],title:'保護者から',text:PMSG[t](k),ch:opt.map(([key,lab,cost,b])=>({t:lab,f:()=>{addTask('parent',`${k.n}さんの保護者対応`,cost,add(S.date,1),{kid:k.id});
+  let v=b+PT[t].c+(k.parent.trust-50)/80+k.know.length*.03+Math.min(.2,S.T.parentN*.01)+(R()-.5)*.8-PT[t].d*.3;if(key==='team')v+=(avgCoop()-50)/120;
+  const r=v>.2?'good':v>-.2?'surface':'bad';RX[k.id]=r;S.yr.aps.parent=(S.yr.aps.parent||0)+1;
+  if(r==='good'){k.parent.trust+=8;k.trust+=2;return '話してみると、保護者には保護者の心配があった。「話せてよかったです」と言ってもらえた。'}
+  if(r==='surface'){k.parent.trust+=1;return '保護者は「わかりました」と言った。納得してもらえたかどうかはわからない。'}
+  k.parent.trust-=8;S.M.stress+=4;S.M.muryoku+=2;return `${key==='note'?'連絡帳の返事では伝わらなかったらしい。':''}保護者の不満は収まらなかった。家庭と学校で、大切にしているものが少し違う。`}}))}}
+function evColleague(){const cs=S.sc.cols,c=pick(cs),ci=cs.indexOf(c),ty=CT[c.t].t;c.met++;
+ if(ty==='仕事を人に回しがちな人')return{col:ci,title:'職員室で',text:`帰り際、${c.n}先生から「これ、お願いできる？急ぎじゃないから」と資料づくりを頼まれた。`,ch:[
+  {t:'引き受ける（60分）',f:()=>{addTask('favor',`${c.n}先生から頼まれた資料`,60,add(S.date,4),{col:ci});c.aff+=4;return '「助かる〜」と言われた。机の上の山が、また少し高くなった。'}},
+  {t:'今は手一杯だと正直に伝える',f:()=>{c.aff-=3;S.M.stress-=1;return '「あ、そっか。ごめんね」と言われた。少しだけ、気まずい。'}},
+  {t:'一部だけなら、と引き受ける（25分）',f:()=>{addTask('favor',`${c.n}先生の資料（一部）`,25,add(S.date,4),{col:ci});c.aff+=1;return '落としどころを見つけた。'}}]};
+ if(ty==='不満をよく口にする人'||ty==='派閥の中心人物')return{col:ci,title:'職員室で',text:`${c.n}先生が、管理職の方針について不満を話している。周りの先生も何人か聞いている。`,ch:[
+  {t:'相づちを打って話を聞く',f:()=>{c.aff+=5;S.M.stress+=2;S.sc.boss.trust-=2;return '輪の中に入れてもらえた気がする。ただ、聞いていて疲れた。'}},
+  {t:'さりげなく話題を変える',f:()=>{c.aff-=1;return '場の空気が少し和らいだ。'}},
+  {t:'仕事があるので、その場を離れる',f:()=>{c.aff-=3;S.M.koritsu+=2;return '席に戻った。誰とも話さずに帰る日が、また一日増えた。'}}]};
+ if(R()<.5)return{col:ci,title:'職員室で',text:`${c.n}先生が「最近どう？　ちょっと顔が疲れてるよ」と声をかけてくれた。`,ch:[
+  {t:'少し話を聞いてもらう',f:()=>{c.aff+=5;c.trust+=3;S.M.koritsu-=8;S.M.yoyu+=4;return `「わかる、わたしも1年目はね…」${c.n}先生の話を聞いていたら、少し肩の力が抜けた。`}},
+  {t:'「大丈夫です」と答える',f:()=>{S.M.koritsu+=1;return '笑ってごまかした。本当に大丈夫なのかは、自分でもよくわからない。'}}]};
+ return{col:ci,title:'学年会で',text:'宿題の量を学年でそろえるかどうかで、意見が分かれている。',ch:[
+  {t:'学年の方針に合わせる',f:()=>{cs.forEach(x=>x.trust+=1);S.M.manzoku-=1;return '足並みはそろった。自分の考えは、心にしまっておいた。'}},
+  {t:'自分の考えを伝える',f:()=>{const ok=R()<.5;cs.forEach(x=>{x.view+=ok?2:-2});return ok?'意外にも「それもいいね」と賛同してもらえた。':'場が少し静かになった。若手の意見は通りにくい。'}},
+  {t:'黙っておく',f:()=>{S.M.koritsu+=2;return '会議はいつも通り終わった。'}}]}}
+function evCrisis(){return{me:1,title:'体調を崩した',text:'朝、起き上がれなかった。熱がある。2日間、学校を休んだ。',ch:[{t:'学校に連絡する',f:()=>{const c=S.sc.cols.slice().sort((a,b)=>b.coop-a.coop)[0];c.trust+=2;S.M.koritsu-=4;K().forEach(k=>k.trust+=1);
+  return `休んでいる間、${c.n}先生がクラスを見てくれていた。出勤すると、黒板に子どもたちの字で「せんせい、だいじょうぶ？」と書いてあった。<br><span class="sm">休むことは、負けではない。でも、机の上の仕事は減っていない。</span>`}}]}}
+
+/* ---------- 採用試験 ---------- */
+function examTake(){const e=S.T.ex;const exp=Math.min(15,S.T.taught/40)+Math.min(8,S.T.parentN*.5);
+ const w=e.w+S.T.study*2.5+ri(-12,12),iv=(e.i+exp+e.l+exp+Math.min(12,S.T.taught/50))/2+S.T.study*.8+ri(-12,12);
+ S.examTaken=true;S.exam1=w>=60;S.examScore=iv;S.T.study=0;
+ diary(S.exam1?'働きながら受けた採用試験。1次試験を通過した。':'働きながら受けた採用試験。1次試験は不合格だった。')}
+function examResult(){const pass=S.exam1&&S.examScore>=58;S.T.passed=pass;S.q.push({me:1,title:'採用試験の結果',text:pass?'封筒を開ける手が震えた。「合格」の二文字。来年度から、正規の教員になる。':S.exam1?'2次試験は不合格だった。面接で、子どもたちの話をしすぎたのかもしれない。':'今年も、正規採用には届かなかった。',ch:[{t:pass?'子どもたちの顔が浮かんだ':'それでも、明日も教室に行く',f:()=>{if(pass){S.M.yarigai+=10;S.M.yoyu+=10;diary('採用試験に合格した。','grow')}else{S.M.muryoku+=5}return pass?'でも、この子たちとの1年はまだ続く。':'講師として過ごした日々は、無駄ではないはずだ。'}}]})}
+
+/* ---------- ドット絵 ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL={skin:['#f7d7bb','#efc29c','#dca57c'],hair:['#2b2420','#47302a','#6b4430','#1f2030','#8a5a35'],shirt:['#e0574b','#4a7fc1','#f0c04a','#5fae6e','#e58bb5','#8b70c6','#ef8a3c','#4db3b0','#f4f1e8','#7b8794','#2f4f7a','#c9a2e0'],adult:['#5b6b7a','#8a6f5a','#4f6a5a','#7a5a6a','#3f5070','#a07a50'],eye:'#2a2a2a',mouth:'#b5483c',blush:'#f2a0a0'};
+const hsh=s=>{let h=7;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+const LK=new Map();
+function look(k){const key=k.n+k.g+k.sex;if(LK.has(key))return LK.get(key);const h=hsh(key),girl=k.sex==='f';const L={hs:girl?[2,3,4,0][h%4]:[0,1,0,5][h%4],hc:(h>>>3)%4,sk:(h>>>5)%3,sh:(h>>>7)%PAL.shirt.length,skirt:girl&&(h>>>9)%2===1};LK.set(key,L);return L}
+function tLook(){const h=hsh(S?S.T.fam+S.T.giv:'x');return{hs:[0,2,4,1][h%4],hc:h%3,sk:(h>>>4)%3,gl:(h>>>6)%3===0}}
+function cLook(c){const h=hsh(c.n),v=CT[c.t].t.includes('ベテラン');return{hs:[0,1,2,4,5][h%5],hc:(h>>>3)%4,sk:(h>>>5)%3,ad:(h>>>7)%PAL.adult.length,gl:(h>>>9)%3===0,grey:v}}
+const HS={0:['..hhhh..','.hhhhhh.','.h....h.'],1:['..hhhh..','.hhhhhh.','.hhhhhh.'],2:['..hhhh..','.hhhhhh.','.h....h.','.h....h.','.h....h.','.h....h.'],3:['..hhhh..','.hhhhhh.','hh....hh','h......h'],4:['...hh...','..hhhh..','.hhhhhh.','.h....h.'],5:['.h.hh.h.','.hhhhhh.','.h....h.']};
+function faceRows(L,ex){const g=['........','........','..ssss..','.sesses.','.ssssss.','..smms..','..cccc..','.cccccc.','.cccccc.'].map(s=>s.split(''));
+ if(ex==='smile'){g[4][1]='b';g[4][6]='b'}if(ex==='neutral')g[5]=[...'..sdds..'];if(ex==='sad'){g[5]=[...'..sdss..'];g[4][2]='t'}if(ex==='tired'){g[3]=[...'.sdssds.'];g[5]=[...'..sdds..'];g[1][7]='t'}
+ if(L.gl){g[3][1]='g';g[3][3]='g';g[3][4]='g';g[3][6]='g'}
+ (HS[L.hs]||HS[0]).forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='h')g[j][i]='h'}));return g.map(r=>r.join(''))}
+const PC=new Map();
+function gridURL(rows,map){const key=rows.join('|')+Object.values(map).join();if(PC.has(key))return PC.get(key);const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(map[ch]){x.fillStyle=map[ch];x.fillRect(i,j,1,1)}}));const u=c.toDataURL();PC.set(key,u);return u}
+const fmap=(L,shirt)=>({h:L.grey?'#b9b9b9':PAL.hair[L.hc],s:PAL.skin[L.sk],e:PAL.eye,m:PAL.mouth,c:shirt,b:PAL.blush,t:'#7ab8e8',d:'#7b5a50',g:'#333'});
+const pimg=(u,sz,cls='')=>`<img class="pxi ${cls}" src="${u}" width="${sz}" height="${Math.round(sz*9/8)}" alt="">`;
+function kidEx(k){return k.flag&&k.hurt>=2?'sad':k.trust>58?'smile':'neutral'}
+function kidImg(k,sz=24){const L=look(k);return pimg(gridURL(faceRows(L,kidEx(k)),fmap(L,PAL.shirt[L.sh])),sz)}
+function colImg(c,sz=40){const L=cLook(c);return pimg(gridURL(faceRows(L,c.aff>60?'smile':'neutral'),fmap(L,PAL.adult[L.ad])),sz)}
+function tEx(){const m=S.M;return m.yoyu<30||m.hirou>75?'tired':m.muryoku>60?'sad':m.yoyu>55?'smile':'neutral'}
+function meImg(sz=48){const L=tLook();return pimg(gridURL(faceRows(L,tEx()),fmap(L,'#3f6f96')),sz)}
+
+let X=null;const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),w,h)};
+const mon=()=>S&&S.date?D(S.date).getMonth()+1:4;
+const season=()=>{const m=mon();return m>=3&&m<=4?'spring':m>=5&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'};
+const SKY={morning:'#b4dcf3',day:'#8ec9ef',eve:'#f0a066',night:'#1d2747'};
+const rn=i=>(hsh('r'+i)%1000)/1000;
+function tree(x,y){const s=season(),c=s==='spring'?['#f4b8c8','#fbd9e2']:s==='summer'?['#4f9a4a','#6bb35e']:s==='autumn'?['#e0873a','#f0b050']:null;
+ r(x+6,y+9,3,12,'#6b4a2b');if(!c){r(x+3,y+5,1,5,'#6b4a2b');r(x+10,y+4,1,6,'#6b4a2b');r(x+4,y+5,3,1,'#6b4a2b');r(x+8,y+4,3,1,'#6b4a2b');return}
+ r(x,y+3,15,7,c[0]);r(x+2,y,11,12,c[0]);for(let i=0;i<9;i++)r(x+1+rn(x+i)*13,y+1+rn(y+i*3)*10,1,1,c[1])}
+function clouds(t,y,x0=0,w=192){for(let i=0;i<3;i++){const cx=x0+((t*.25+i*71)%(w+30))-20;r(cx,y+i*5,16,3,'#fff');r(cx+4,y-2+i*5,8,2,'#fff')}}
+function fall(t,n,col,sp=1){for(let i=0;i<n;i++){const x=(i*37+t*.6*sp*(1+i%3))%192,y=(i*23+t*sp*(1+(i%2)*.5))%108;r(x,y,1,1,col)}}
+function season_fx(t){const s=season();if(s==='spring')fall(t,14,'#f7c3d0',.6);if(s==='winter')fall(t,18,'#ffffff',.5);if(s==='autumn')fall(t,6,'#e0873a',.4)}
+function teacher(x,y,t,pose=''){const L=tLook(),H=PAL.hair[L.hc],Sk=PAL.skin[L.sk],J='#3f6f96',W='#f4f1e8',P='#2d3646',ex=S?tEx():'smile';
+ r(x+2,y,5,1,H);r(x+1,y+1,7,2,H);r(x+2,y+3,5,4,Sk);r(x+1,y+3,1,2,H);r(x+7,y+3,1,2,H);if(L.hs===2){r(x+1,y+3,1,5,H);r(x+7,y+3,1,5,H)}if(L.hs===4)r(x+3,y-1,3,1,H);if(L.hs===1)r(x+2,y+3,5,1,H);
+ const bl=(t%30)===0;r(x+3,y+4,1,1,bl?Sk:PAL.eye);r(x+5,y+4,1,1,bl?Sk:PAL.eye);if(L.gl){r(x+2,y+4,1,1,'#333');r(x+6,y+4,1,1,'#333');r(x+4,y+4,1,1,'#333')}
+ r(x+4,y+6,1,1,ex==='smile'?PAL.mouth:'#7b5a50');if(ex==='smile'){r(x+2,y+5,1,1,PAL.blush);r(x+6,y+5,1,1,PAL.blush)}
+ if(ex==='tired'&&t%16<10)r(x+8,y+2+(t%16)/4,1,1,'#7ab8e8');
+ r(x+1,y+7,7,6,J);r(x+3,y+7,3,5,W);r(x+4,y+8,1,3,'#d04f4f');
+ if(pose==='point'&&(t>>3)%2){r(x+8,y+4,1,4,J);r(x+8,y+3,1,1,Sk)}else{r(x+8,y+8,1,4,J);r(x+8,y+12,1,1,Sk)}
+ if(pose==='wave'&&(t>>2)%2){r(x,y+4,1,4,J);r(x,y+3,1,1,Sk)}else{r(x,y+8,1,4,J);r(x,y+12,1,1,Sk)}
+ if(pose==='sit')return;r(x+2,y+13,2,3,P);r(x+5,y+13,2,3,P);r(x+1,y+16,3,1,'#fafafa');r(x+5,y+16,3,1,'#fafafa')}
+function back(x,y,L,hand,down){const H=PAL.hair[L.hc],C=PAL.shirt[L.sh],Sk=PAL.skin[L.sk];if(down)y+=1;
+ r(x+1,y+5,6,1,C);r(x,y+6,8,2,C);r(x+2,y+4,4,1,Sk);
+ r(x+2,y,4,1,H);r(x+1,y+1,6,3,H);if(L.hs===2)r(x+2,y+4,4,3,H);if(L.hs===3){r(x,y+2,1,3,H);r(x+7,y+2,1,3,H)}if(L.hs===4){r(x+3,y-1,2,1,H);r(x+3,y+4,2,2,H)}if(L.hs===5){r(x+1,y,1,1,H);r(x+6,y,1,1,H)}
+ if(hand){r(x+7,y,1,6,C);r(x+7,y-2,1,2,Sk)}}
+function mini(x,y,L,f,ex,coat){const H=PAL.hair[L.hc],Sk=PAL.skin[L.sk],C=coat?'#fafafa':PAL.shirt[L.sh];
+ r(x+1,y,5,1,H);r(x,y+1,7,1,H);r(x+1,y+2,5,3,Sk);if(L.hs===1||L.hs===4)r(x+1,y+2,5,1,H);
+ if(L.hs===2){r(x,y+2,1,4,H);r(x+6,y+2,1,4,H)}else{r(x,y+2,1,1,H);r(x+6,y+2,1,1,H)}if(L.hs===3){r(x-1,y+2,1,2,H);r(x+7,y+2,1,2,H)}
+ if(coat)r(x+1,y,5,2,'#fafafa');
+ r(x+2,y+3,1,1,PAL.eye);r(x+4,y+3,1,1,PAL.eye);r(x+3,y+4,1,1,ex==='sad'?'#7b5a50':PAL.mouth);
+ r(x+1,y+5,5,2,C);r(x,y+5+(f?0:1),1,1,Sk);r(x+6,y+5+(f?1:0),1,1,Sk);
+ if(L.skirt)r(x+1,y+7,5,1,'#34495e');else r(x+2,y+7,3,1,'#3b4a63');
+ if(f){r(x+1,y+8,1,1,Sk);r(x+4,y+8,1,1,Sk)}else{r(x+2,y+8,1,1,Sk);r(x+5,y+8,1,1,Sk)}}
+function room(tod,t){r(0,0,192,72,'#efe3c8');r(0,64,192,8,'#d9c7a0');r(0,72,192,36,'#b98a57');for(let y=77;y<108;y+=6)r(0,y,192,1,'#a6784a');
+ r(4,8,40,34,'#f4f1e8');r(6,10,36,30,SKY[tod]);if(tod!=='night')for(let i=0;i<2;i++){const cx=6+((t*.2+i*20)%40);r(Math.min(cx,36),14+i*8,6,2,'#fff')}else{r(32,13,4,4,'#f3e9b0')}
+ const s=season();if(s!=='winter'){const c=s==='spring'?'#f4b8c8':s==='summer'?'#5ea356':'#e0873a';r(6,30,18,10,c);r(10,27,10,4,c)}
+ r(23,10,2,30,'#f4f1e8');r(6,24,36,2,'#f4f1e8');
+ r(54,6,100,36,'#7a5530');r(56,8,96,32,'#2f5240');r(70,41,68,2,'#9b7350');r(160,10,11,11,'#7a5530');r(161,11,9,9,'#fff');r(165,12,1,4,'#333');r(165,15,3,1,'#333')}
+function chalk(seed,n=4){for(let j=0;j<n;j++){let x=60;const len=24+rn(seed+j)*60;while(x<60+len&&x<146){const w=1+Math.floor(rn(seed+j+x)*4);r(x,13+j*6,w,1,'#e8e6da');x+=w+1}}}
+function sClass(t){room(S&&S.step==='morning'?'morning':'day',t);chalk(S?S.date:'a');teacher(98,25,t,'point');r(90,41,26,8,'#c99a5b');r(90,41,26,2,'#dcb57d');
+ if(!S||!S.kids)return;const ks=K();
+ for(let row=0;row<5;row++)for(let col=0;col<6;col++){const i=row*6+col,k=ks[i];if(!k)continue;const x=12+col*28+(col>=3?4:0),y=52+row*11;
+  r(x-2,y+1,12,3,'#d9b27c');r(x-2,y+1,12,1,'#e8c896');const md=S.cls.mood,by=md>65&&((t+i*3)%10<2)?-1:0;back(x,y+by,look(k),((t>>3)+i*7)%(md>60?11:19)===0,k.flag&&k.hurt>=2||md<40&&i%4===0);const bb=S.bub&&S.bub[k.id];if(bb&&(t>>2)%4)emo(x+1,y-8,bb);r(x+1,y+8,6,2,'#7d8790')}}
+function sYard(t,undo){r(0,0,192,52,SKY.day);clouds(t,8);
+ r(96,10,96,42,'#ece6d8');r(96,10,96,3,'#c9bfa8');for(let j=0;j<3;j++)for(let i=0;i<8;i++){r(100+i*11,16+j*11,8,7,'#f4f4f4');r(101+i*11,17+j*11,6,5,'#8fb8d8')}r(138,3,14,9,'#ece6d8');r(141,5,8,6,'#fff');r(145,6,1,3,'#333');r(145,8,2,1,'#333');
+ tree(4,22);tree(44,26);r(0,52,192,56,'#d9c28e');for(let i=0;i<40;i++)r(rn(i)*192,54+rn(i+99)*54,1,1,'#c4ab78');
+ if(undo){for(let x=0;x<192;x+=8){const c=['#e0574b','#4a7fc1','#f0c04a','#5fae6e'][(x/8)%4];r(x+2,6+Math.sin(x/20)*2,4,3,c);r(x+3,9+Math.sin(x/20)*2,2,1,c)}r(10,66,172,1,'#fff');r(10,100,172,1,'#fff');r(10,66,1,35,'#fff');r(181,66,1,35,'#fff')}
+ if(!S||!S.kids)return;const ks=K(),pos=[];
+ const G={};ks.forEach(k=>{const L=look(k);if(k.hurt>=2){pos.push({k,L,x:100+(k.id%4)*9,y:46,f:0});return}const bf=bestFriend(k),g=bf!=null?Math.min(k.id,bf):k.id;(G[g]=G[g]||[]).push(k)});
+ Object.keys(G).forEach((g,gi)=>{const ax=10+(gi*53)%160,ay=57+(gi*23)%32;G[g].forEach((k,j)=>{const L=look(k),run=(t*2+k.id*13)%180;
+  pos.push({k,L,x:undo?(run<170?10+run:180):ax+(j%3)*9+Math.sin(t*.15+k.id)*4,y:undo?68+(k.id%5)*6:ay+Math.floor(j/3)*9+Math.cos(t*.12+k.id*2)*2,f:(t+k.id)%2})})});
+ pos.sort((a,b)=>a.y-b.y).forEach(p=>{mini(p.x,p.y,p.L,p.f,p.k.hurt>=2?'sad':'',false);const bb=S.bub&&S.bub[p.k.id];if(bb&&(t>>2)%4)emo(p.x+1,p.y-8,bb)});
+ if(!undo){const bx=70+Math.sin(t*.25)*30,by=88-Math.abs(Math.sin(t*.4))*14;r(bx,by,3,3,'#fafafa');r(bx,by+2,3,1,'#d8d8d8')}
+ if(S.step==='break'||undo)teacher(30,60,t,'wave')}
+function sLunch(t){room('day',t);chalk('lunch'+(S?S.date:''),2);
+ r(98,40,12,7,'#9aa3ab');r(97,40,14,1,'#b8c0c8');for(let i=0;i<3;i++)r(101+i*3,36-((t+i*3)%6),1,1,'#ffffff');
+ if(!S||!S.kids)return;const ks=K();
+ [0,1,2].forEach(i=>mini(72+i*9,40,look(ks[i]),0,'',true));
+ for(let g=0;g<6;g++){const tx=14+(g%3)*60,ty=56+Math.floor(g/3)*26;
+  for(let j=0;j<3;j++){const k=ks[g*5+j];if(k)mini(tx+2+j*11,ty-4,look(k),(t>>3)%2&&j===1?1:0,'')}
+  r(tx,ty+5,36,9,'#d9b27c');r(tx,ty+5,36,1,'#e8c896');for(let j=0;j<3;j++){r(tx+2+j*11,ty+7,8,5,'#f4f4f4');r(tx+3+j*11,ty+8,2,2,'#e0873a');r(tx+6+j*11,ty+8,2,2,'#5fae6e')}
+  for(let j=0;j<2;j++){const k=ks[g*5+3+j];if(k)back(tx+8+j*14,ty+12,look(k),false,false)}}
+ if(S.step==='lunch')teacher(178,56,t)}
+function sStaff(t){const clk=S&&S.clock?S.clock:16*60,ph=S&&S.step==='after',night=clk>=18*60+30,eve=clk>=17*60;
+ r(0,0,192,108,'#e6e9e2');r(0,72,192,36,'#9aa59a');for(let x=0;x<192;x+=12)r(x,72,1,36,'#8e998e');
+ r(150,8,36,30,'#f4f4f4');r(152,10,32,26,night?SKY.night:eve?SKY.eve:SKY.day);if(night)for(let i=0;i<6;i++)if((t+i*5)%14<10)r(154+rn(i)*28,12+rn(i+7)*18,1,1,'#fff');r(167,10,2,26,'#f4f4f4');
+ r(6,8,52,28,'#fafafa');r(6,8,52,1,'#b8b8b8');for(let j=0;j<4;j++)r(10,13+j*5,20+rn(j)*25,1,'#7a8fb0');[['#e0574b',40],['#4a7fc1',48],['#f0c04a',52]].forEach(([c,x])=>r(x,10,2,2,c));
+ r(80,6,30,2,night?'#fffbe0':'#f8f8f8');r(120,6,24,2,'#f8f8f8');r(66,10,10,10,'#fff');r(66,10,10,1,'#555');r(70,12,1,4,'#333');r(70,15,3,1,'#333');
+ const cs=S&&S.sc?S.sc.cols:[],here=ph?Math.max(0,Math.min(8,cs.length)-Math.floor(Math.max(0,clk-17*60)/25)):Math.min(8,cs.length);
+ for(let i=0;i<8;i++){const x=20+(i%4)*32,y=i<4?40:56;r(x,y+8,26,6,'#c7ccd1');r(x+9,y+1,9,7,'#2b2f36');r(x+10,y+2,7,5,i<here?'#8fc3e8':'#3a4048');
+  if(i<here&&cs[i]){const L=cLook(cs[i]);const H=L.grey?'#b9b9b9':PAL.hair[L.hc];r(x+3,y,5,2,H);r(x+3,y+2,5,3,PAL.skin[L.sk]);r(x+2,y+5,7,3,PAL.adult[L.ad])}}
+ const h=Math.min(24,Math.ceil((S&&S.tasks?pendingMin():60)/40));r(70,92,52,12,'#c7ccd1');r(70,92,52,2,'#d7dbe0');teacher(92,78,t,'sit');
+ for(let j=0;j<h;j++)r(74,91-j,12,1,j%3?'#fafafa':'#dcdcdc');if(h>14&&(t>>2)%2)r(74,91-h-1,12,1,'#fafafa');r(104,90,8,2,'#4a7fc1');
+ if(night){X.fillStyle='rgba(20,25,50,.35)';X.fillRect(0,0,192,108);X.fillStyle='rgba(255,240,190,.18)';X.fillRect(62,60,70,48)}}
+function sHome(t){r(0,0,192,108,'#2a2f45');r(0,78,192,30,'#3a3550');for(let x=0;x<192;x+=16)r(x,78,1,30,'#332f48');
+ r(18,10,44,32,'#d8d0c0');r(20,12,40,28,'#11172b');for(let i=0;i<8;i++)if((t+i*4)%12<9)r(22+rn(i)*36,14+rn(i+3)*22,1,1,'#f4f1c8');r(46,16,6,6,'#f3e9b0');r(48,16,4,4,'#11172b');
+ X.fillStyle='rgba(255,210,140,.13)';X.beginPath();X.moveTo(146,22);X.lineTo(158,22);X.lineTo(184,92);X.lineTo(120,92);X.fill();r(150,20,2,40,'#8a7a60');r(144,16,14,6,'#f0d8a0');
+ r(70,82,60,8,'#7a5a3c');r(70,82,60,2,'#8f6c4a');r(84,72,18,10,'#c8ccd4');r(85,73,16,7,(t>>4)%2?'#9fd0ff':'#a8d6ff');r(112,78,4,4,'#f4f4f4');if((t>>2)%3)r(113,74-(t%4),1,2,'#c8c8c8');
+ teacher(100,62,t,'sit');if(S&&S.tasks&&pendingMin()>300){r(140,84,16,12,'#5a4636');r(142,80,12,5,'#fafafa');r(143,81,10,1,'#d0d0d0')}}
+function sPark(t){r(0,0,192,60,SKY.day);clouds(t,10);r(160,8,10,10,'#f8d860');r(0,60,192,48,'#7fbf6a');for(let i=0;i<30;i++)r(rn(i)*192,62+rn(i+50)*44,1,2,'#6aa858');
+ tree(8,34);tree(150,36);r(70,74,40,3,'#8a5a35');r(72,77,2,6,'#6b4a2b');r(106,77,2,6,'#6b4a2b');r(70,68,40,2,'#8a5a35');teacher(84,58,t,'sit');
+ for(let i=0;i<2;i++){const bx=(t*.8+i*90)%220-20;r(bx,20+i*6,2,1,'#333');r(bx+2,19+i*6+((t>>2)%2),2,1,'#333')}
+ if(S&&S.invite){const L={hs:2,hc:1,sk:0,sh:5};mini(120,64,L,(t>>3)%2,'',false)}season_fx(t)}
+function sBeach(t){r(0,0,192,44,'#8fd0f2');clouds(t,8);r(0,44,192,22,'#3d8fc4');for(let i=0;i<8;i++){const x=(i*29+t*.6)%200-8;r(x,48+(i%3)*5,10,1,'#bfe6f7')}r(0,66,192,42,'#efd8a0');
+ const wv=Math.sin(t*.15)*2;r(0,64+wv,192,3,'#fafafa');r(150,6,12,12,'#ffe070');r(40,50,2,30,'#7a5a3c');r(26,46,30,4,'#e0574b');r(30,43,22,3,'#fafafa');teacher(60,70,t,'wave');r(110,92,20,4,'#4a7fc1');r(112,90,4,2,'#f0c04a')}
+function sKotatsu(t){r(0,0,192,108,'#f3e7cf');r(0,80,192,28,'#c9a870');r(120,10,50,36,'#f4f1e8');r(122,12,46,32,'#c8d6e8');fall(t,14,'#ffffff',.4);
+ r(50,66,90,6,'#8a5a35');r(46,72,98,18,'#c8453a');for(let x=50;x<140;x+=10)r(x,74,4,14,'#b23a30');r(80,60,8,6,'#ef8a3c');r(90,61,7,5,'#ef8a3c');r(83,59,2,1,'#5fae6e');teacher(64,52,t,'sit');r(10,40,30,40,'#6b4a2b');r(14,44,22,14,'#2b2f36')}
+function sSunset(t){room('eve',t);X.fillStyle='rgba(240,150,80,.22)';X.fillRect(0,0,192,108);
+ for(let i=0;i<5;i++){r(80+i*4,16+(i%2)*2,3,3,'#f4b8c8')}r(88,22,2,12,'#8fd0a0');r(84,26,4,2,'#8fd0a0');
+ for(let row=0;row<5;row++)for(let col=0;col<6;col++){const x=12+col*28+(col>=3?4:0),y=52+row*11;r(x-2,y+1,12,3,'#d9b27c');r(x+1,y+8,6,2,'#7d8790')}
+ X.fillStyle='rgba(255,220,160,.12)';for(let i=0;i<3;i++){X.beginPath();X.moveTo(6+i*12,10);X.lineTo(40+i*30,108);X.lineTo(60+i*30,108);X.lineTo(14+i*12,10);X.fill()}fall(t,12,'#f7c3d0',.5)}
+function sSchool(t){r(0,0,192,108,season()==='winter'?'#c9d8e8':SKY.day);clouds(t,8);
+ r(30,30,132,52,'#ece6d8');r(30,30,132,3,'#c9bfa8');for(let j=0;j<3;j++)for(let i=0;i<10;i++){r(36+i*12,38+j*13,8,8,'#f4f4f4');r(37+i*12,39+j*13,6,6,(i+j)%4?'#8fb8d8':'#a8cce4')}
+ r(86,16,20,16,'#ece6d8');r(90,19,12,10,'#fff');r(96,20,1,5,'#333');r(96,24,3,1,'#333');r(0,82,192,26,'#d9c28e');r(84,70,24,12,'#7a5a3c');r(86,72,20,10,'#5a4030');
+ r(60,82,4,22,'#9aa3ab');r(128,82,4,22,'#9aa3ab');tree(2,50);tree(14,58);tree(162,50);tree(174,58);season_fx(t);
+ if(S&&S.T&&S.T.route&&S.phase!=='title')teacher(96,86,t,'wave')}
+function sStudy(t){r(0,0,192,108,'#273049');r(0,80,192,28,'#3b3350');r(120,10,50,34,'#d8d0c0');r(122,12,46,30,'#11172b');r(150,16,6,6,'#f3e9b0');for(let i=0;i<6;i++)if((t+i*3)%10<7)r(124+rn(i)*42,14+rn(i+4)*26,1,1,'#f4f1c8');
+ X.fillStyle='rgba(255,220,150,.13)';X.beginPath();X.moveTo(60,30);X.lineTo(20,90);X.lineTo(110,90);X.fill();
+ r(20,78,110,6,'#8a6c4a');r(24,84,4,24,'#6b4a2b');r(122,84,4,24,'#6b4a2b');r(56,28,10,3,'#f0c04a');r(60,31,2,20,'#9aa3ab');r(52,51,18,3,'#9aa3ab');
+ ['#e0574b','#4a7fc1','#5fae6e','#f0c04a'].forEach((c,i)=>r(28,74-i*4,22,4,c));r(78,73,24,5,'#fafafa');r(79,74,22,1,'#d0d0d0');r(79,76,16,1,'#d0d0d0');teacher(84,56,t,'sit');if((t>>2)%2)r(92,70,1,3,'#333')}
+const SCN={class:sClass,yard:t=>sYard(t,false),undokai:t=>sYard(t,true),lunch:sLunch,staff:sStaff,home:sHome,park:sPark,beach:sBeach,kotatsu:sKotatsu,sunset:sSunset,school:sSchool,study:sStudy};
+function sceneKind(){if(!S||S.phase==='title')return 'school';const p=S.phase;
+ if(S.tab&&S.tab!=='today'&&S.kids)return{class:'class',staff:'staff',me:'home',diary:'study'}[S.tab];
+ if(['create','study','senior'].includes(p))return 'study';if(p==='assign'||p==='april'||p==='jinji')return 'school';if(p==='weekend')return 'park';if(p==='vac')return S.vac==='summer'?'beach':'kotatsu';if(p==='review')return 'sunset';
+ if(p==='school'){if(S.special==='undokai'&&(S.step==='morning'))return 'undokai';return{morning:'class',break:'yard',lunch:'lunch',after:'staff',home:'home'}[S.step]||'class'}return 'school'}
+let SC=null;
+function mountScene(){const c=document.querySelector('canvas.pxc');if(!c){SC=null;return}const prev=SC&&SC.k;SC={c,k:c.dataset.scene,t:prev===c.dataset.scene?SC.t:0};if(prev!==SC.k&&(SC.k==='class'||SC.k==='staff')&&S&&S.phase==='school'&&!S.auto)sfx('chime');bgm(bgmOf(SC.k));drawScene()}
+function drawScene(){if(!SC||!SC.c.isConnected)return;X=SC.c.getContext('2d');X.imageSmoothingEnabled=false;try{(SCN[SC.k]||sSchool)(SC.t)}catch(e){}}
+setInterval(()=>{if(SC&&!RM&&!document.hidden){SC.t++;drawScene()}},140);
+
+/* ---------- 主役の子の物語 ---------- */
+const ARCS=[
+ {id:'speak',who:k=>k.pers==='内気',ti:'小さな声',ch:[
+  {t:k=>`国語の時間、${k.n}さんを指名した。立ち上がったまま、固まっている。教室が静まり返った。`,o:[['「ゆっくりでいいよ」と待つ',1,'soft'],['「隣の人と相談していいよ」と助け舟',2,'explain'],['すぐ別の子に当てる',-1,'wait']]},
+  {t:k=>`${k.n}さんの日記に、小さな字。「ほんとは、いいたいことがある」`,o:[['放課後、話を聞く',2,'private'],['赤ペンで「いつでも聞くよ」',1,'soft'],['花丸だけつけて返す',0,'wait']]},
+  {t:k=>`発表会の役決め。${k.n}さんが、セリフのある役におそるおそる手を挙げた。希望者は他に3人。`,o:[['挑戦を応援して任せる',2,'soft'],['オーディションで公平に',1,'explain'],['セリフの少ない役をすすめる',-1,'strict']]}],
+  end:[k=>`発表会の日、${k.n}さんの声は体育館の後ろまで届いた。`,k=>`${k.n}さんは、ときどき手を挙げるようになった。声はまだ小さい。`,k=>`${k.n}さんが人前で話すことは、最後までなかった。日記だけは毎日届いた。`]},
+ {id:'win',who:k=>k.pers==='負けず嫌い',ti:'一番じゃなきゃ',ch:[
+  {t:k=>`テスト返却。${k.n}さんが自分の答案を隠し、隣の子の点数を笑った。`,o:[['あとで二人で話す',2,'private'],['その場で注意する',0,'strict'],['頑張った点をまず認める',1,'soft']]},
+  {t:k=>`リレー選手の選考。${k.n}さんは0.2秒差で落ちた。「ずるい！」と叫んで泣いている。`,o:[['悔しさを受け止める',2,'soft'],['選考の理由を説明する',1,'explain'],['「次があるよ」と励ます',0,'wait']]},
+  {t:k=>`運動会の練習。選手になった子のバトンを、${k.n}さんが黙って見ている。`,o:[['応援係のリーダーを頼む',2,'explain'],['そっと見守る',1,'wait'],['「応援しなさい」と促す',-1,'strict']]}],
+  end:[k=>`本番、誰よりも大きな声で選手を応援していたのは${k.n}さんだった。`,k=>`${k.n}さんは悔しそうなまま、それでも最後まで列に並んでいた。`,k=>`${k.n}さんはその日、ずっと下を向いていた。`]},
+ {id:'joke',who:k=>k.pers==='お調子者',ti:'笑わせたかっただけ',ch:[
+  {t:k=>`${k.n}さんの冗談で、友達が泣き出した。本人は「え、冗談じゃん」と笑っている。`,o:[['相手の気持ちを一緒に考える',2,'private'],['強く叱る',0,'strict'],['二人で話し合わせる',1,'wait']]},
+  {t:k=>`最近、${k.n}さんの周りから人が減った。休み時間、ひとりでボールを蹴っている。`,o:[['一緒に遊びに誘う',2,'soft'],['理由を一緒に振り返る',1,'explain'],['しばらく様子を見る',-1,'wait']]},
+  {t:k=>`帰りの会。${k.n}さんが「ちょっと、言いたいことがある」と手を挙げた。`,o:[['みんなの前で話す時間をとる',2,'soft'],['あとで個別に聞く',1,'private'],['「時間がないから明日ね」',-1,'wait']]}],
+  end:[k=>`「この前は、ごめん」。${k.n}さんの言葉に、教室が少しあたたかくなった。`,k=>`${k.n}さんと友達の関係は、ゆっくり元に戻りつつある。`,k=>`${k.n}さんは、今日もひとりでボールを蹴っている。`]},
+ {id:'tired',who:k=>k.pers==='しっかり者',ti:'ぜんぶ、ちゃんと',ch:[
+  {t:k=>`${k.n}さんが、係を3つも引き受けている。「わたしがやるから大丈夫」`,o:[['1つ手放すよう話す',2,'explain'],['頼もしいね、と任せる',-1,'wait'],['手伝う子を一緒に探す',1,'soft']]},
+  {t:k=>`放課後、${k.n}さんが急に泣き出した。「ぜんぶちゃんとしなきゃいけないのに」`,o:[['「頑張りすぎだよ」と受け止める',2,'soft'],['保護者にも様子を伝える',1,'parent'],['「明日はきっと大丈夫」',0,'wait']]},
+  {t:k=>`係の仕事でつまずいた${k.n}さんが、ちらっと友達の方を見た。`,o:[['友達に頼るのを待つ',2,'wait'],['代わりにやってあげる',-1,'soft'],['「誰に頼む？」と聞く',1,'explain']]}],
+  end:[k=>`「ねえ、手伝って」。${k.n}さんが初めて人に頼った。`,k=>`${k.n}さんは相変わらず頑張り屋だ。少しだけ、笑顔が増えた。`,k=>`${k.n}さんは今日も一人で全部やっていた。肩に力が入ったままだ。`]},
+ {id:'alone',who:k=>k.home==='最近引っ越してきた'||k.pers==='マイペース',ti:'居場所',ch:[
+  {t:k=>`休み時間、${k.n}さんはいつも図書室にいる。教室では、ほとんど誰とも話さない。`,o:[['図書室で好きな本の話をする',2,'private'],['外遊びに誘う',0,'soft'],['本人のペースを尊重する',1,'wait']]},
+  {t:k=>`${k.n}さんが${k.like}の話をしたら、「また始まった」と笑われた。`,o:[['その場で場を整える',1,'explain'],['あとで${k.n}さんと話す',2,'private'],['聞き流す',-1,'wait']]},
+  {t:k=>`学級で「得意なこと発表会」。${k.n}さんは${k.like}について話すか迷っている。`,o:[['準備を一緒にする',2,'soft'],['出る出ないは本人に任せる',1,'wait'],['順番を最後にして様子を見る',0,'explain']]}],
+  end:[k=>`${k.n}さんの${k.like}の話に、質問が止まらなかった。休み時間、周りに3人いた。`,k=>`${k.n}さんは今も図書室にいる。ときどき、隣に誰かが座るようになった。`,k=>`${k.n}さんの居場所は、まだ図書室だけだ。`]},
+ {id:'late',who:k=>['共働きで帰りが遅い','ひとり親家庭','下に赤ちゃんが生まれた','きょうだいが多い'].includes(k.home),ti:'朝の教室',ch:[
+  {t:k=>`${k.n}さんの遅刻が続いている。今日も1時間目の途中に、黙って入ってきた。`,o:[['「おはよう」とだけ言う',1,'soft'],['理由を聞く',2,'private'],['遅刻はだめだと伝える',-1,'strict']]},
+  {t:k=>`${k.n}さんが「朝ごはん、食べてない」とぽつり。家では朝、誰も起きていないらしい。`,o:[['保護者と話す時間をとる',2,'parent'],['養護教諭と情報を共有する',2,'team'],['様子を見る',-1,'wait']]},
+  {t:k=>`連絡帳に保護者から。「正直、朝まで手が回りません」`,o:[['できることを一緒に考える',2,'parent'],['管理職・SSWにつなぐ',2,'team'],['「よろしくお願いします」と返す',0,'wait']]}],
+  end:[k=>`${k.n}さんは、チャイム前に教室にいる日が増えた。`,k=>`遅刻は減らない。でも${k.n}さんは「おはよう」と言うようになった。`,k=>`${k.n}さんの席は、今朝も1時間目が空いていた。`]},
+ {id:'need',who:k=>!!k.needs,ti:'座っていられない',ch:[
+  {t:k=>NEEDS[k.needs].ev(k),o:[['そっと声をかける',1,'soft'],['課題を小さく区切る',2,'explain'],['みんなの前で注意する',-2,'strict']]},
+  {t:k=>`${k.n}さんのことで、コーディネーターの先生から「一度話しませんか」と声がかかった。`,o:[['校内委員会で話し合う',2,'team'],['もう少し自分で工夫する',0,'wait'],['保護者の考えを先に聞く',1,'parent']]},
+  {t:k=>`${k.n}さんが自分で「休憩カード」を使って、廊下で深呼吸していた。`,o:[['戻ってきたら静かに頷く',2,'soft'],['「すごいね」と皆の前でほめる',0,'explain'],['休憩の回数を減らすよう話す',-1,'strict']]}],
+  end:[k=>`${k.n}さんは、自分に合ったやり方を少しずつ見つけ始めた。`,k=>`困る日はまだある。でも${k.n}さんの「困った」が見えるようになった。`,k=>`${k.n}さんにとって、教室はまだ居心地が悪いままだ。`]}];
+function arcPick(){const used=new Set(),list=[];
+ for(const A of shuf(ARCS)){if(list.length>=3)break;const c=shuf(K()).find(k=>!used.has(k.id)&&A.who(k));if(c){used.add(c.id);list.push({id:A.id,kid:c.id,ch:0,sc:0,next:add(S.date,ri(6,12)),done:false})}}
+ S.arcs=list;if(list.length)say(`<div class="arcnew">${list.map(a=>kidImg(K()[a.kid],28)).join('')}<span>この学期の物語が始まる。</span></div>`)}
+function arcTerm(){const t=termName();if(S.arcTerm!==S.Y+t){if(S.arcs)S.arcs.filter(a=>!a.done).forEach(a=>arcEnd(a,true));S.arcTerm=S.Y+t;arcPick()}}
+function arcDue(){if(!S.arcs)return;const a=S.arcs.find(a=>!a.done&&a.next<=S.date);if(!a)return;const A=ARCS.find(x=>x.id===a.id),k=K()[a.kid],C=A.ch[a.ch];
+ S.q.push({arc:1,kids:[k.id],title:`${k.n}さんの物語　第${a.ch+1}話「${A.ti}」`,text:C.t(k),ch:C.o.map(([t,v,ap])=>({t:t.replace('${k.n}',k.n),f:()=>{const r=react(k,ap,0);eff(k,r,ap);a.sc+=v+(r==='good'?1:r==='bad'?-1:0);a.ch++;gainXP(12);a.next=add(S.date,ri(16,24));
+  const line=rt(ap==='team'||ap==='parent'?ap:ap,r,k);if(a.ch>=3)return line+'<br><br>'+arcEnd(a);return line}}))})}
+function arcEnd(a,cut){a.done=true;const A=ARCS.find(x=>x.id===a.id),k=K()[a.kid];if(!k)return '';const i=cut?2:a.sc>=5?0:a.sc>=2?1:2,t=A.end[i](k);
+ S.stories=S.stories||[];S.stories.push({y:S.Y,n:k.n,ti:A.ti,t,i});diary(`【${A.ti}】${t}`,i===0?'grow':'');
+ if(i===0){setTimeout(()=>toast(`${kidImg(k,28)}<span><b>物語の結末</b><br>「${A.ti}」</span>`,'star'),600);k.esteem+=10;k.trust+=6;S.M.yarigai+=8;const g=k.goals.find(g=>!g.done);if(g){g.done=true;g.seen=true;S.yr.gs.push({id:k.id,t})}}else if(i===2)S.M.muryoku+=4;
+ return `<b class="hand">${i===0?'おわり':cut?'——学期が終わった':'つづく日々'}</b>　${t}`}
+function arcCard(){if(!S.arcs||!S.arcs.length)return '';return `<div class="card"><h3 style="margin-top:0">今学期、気になる3人</h3>${S.arcs.map(a=>{const A=ARCS.find(x=>x.id===a.id),k=K()[a.kid];return `<div class="arc">${kidImg(k,32)}<div><b>${esc(k.n)}さん</b>「${A.ti}」<div class="dots">${[0,1,2].map(i=>`<i class="${i<a.ch?'on':''}"></i>`).join('')}${a.done?'<span class="sm">完結</span>':''}</div></div></div>`}).join('')}</div>`}
+
+/* ---------- 反応ステージ ---------- */
+let RX={},MS=null;
+const EMO={heart:['.x.x.','xxxxx','xxxxx','.xxx.','..x..','#e0574b'],note:['..xx.','..x.x','..x..','xxx..','xx...','#4a7fc1'],dots:['.....','.....','x.x.x','.....','.....','#555'],sweat:['..x..','.xxx.','xxxxx','.xxx.','.....','#5aa7e0'],bang:['..x..','..x..','..x..','.....','..x..','#e0574b'],star:['..x..','.xxx.','xxxxx','.xxx.','.x.x.','#e0a020']};
+function emo(x,y,ty){const E=EMO[ty];if(!E)return;r(x-1,y-1,7,7,'#fff');r(x+1,y+6,2,1,'#fff');E.slice(0,5).forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='x')r(x+i,y+j,1,1,E[5])}))}
+function drawGrid(rows,map,x,y){rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=map[row[i]];if(c)r(x+i,y+j,1,1,c)}})}
+const exOf=r=>r==='good'?'smile':r==='bad'?'sad':'neutral',emOf=r=>r==='good'?'heart':r==='bad'?'sweat':'dots';
+function mountStage(e){const c=document.querySelector('canvas.stg');if(!c){MS=null;return}MS={c,e,t:MS&&MS.e===e?MS.t:0};drawStage()}
+function drawStage(){if(!MS||!MS.c.isConnected)return;X=MS.c.getContext('2d');X.imageSmoothingEnabled=false;const{e,t}=MS,rx=e.rx||{};
+ r(0,0,48,21,'#efe3c8');r(0,18,48,3,'#c99a5b');r(0,18,48,1,'#dcb57d');r(36,3,12,7,'#2f5240');
+ const who=[];(e.kids||[]).forEach(i=>{const k=K()[i];if(k)who.push({rows:faceRows(look(k),e.res?exOf(rx[i]):kidEx(k)),map:fmap(look(k),PAL.shirt[look(k).sh]),r:rx[i]})});
+ if(e.alum)who.push({rows:faceRows(look(e.alum),'smile'),map:fmap(look(e.alum),PAL.shirt[look(e.alum).sh]),r:e.res?'good':null});
+ if(e.col!=null&&S.sc.cols[e.col]){const c=S.sc.cols[e.col],L=cLook(c);who.push({rows:faceRows(L,c.aff>60?'smile':'neutral'),map:fmap(L,PAL.adult[L.ad]),r:null})}
+ const TL=tLook();drawGrid(faceRows(TL,tEx()),fmap(TL,'#3f6f96'),3,10);
+ const n=who.length,gap=n>1?Math.min(11,24/(n-1)):0;who.forEach((w,i)=>{const x=18+i*gap+(n===1?6:0),b=e.res&&w.r==='good'?-Math.abs(Math.sin(t*.6))*1.5:e.res&&w.r==='bad'?1:0;drawGrid(w.rows,w.map,x,10+b);
+  if(e.res&&w.r&&(t>>2)%4)emo(x+1,Math.max(1,2+b),emOf(w.r));else if(!e.res&&(t>>3)%3===0)emo(x+1,2,'dots')})}
+setInterval(()=>{if(MS&&!RM&&!document.hidden){MS.t++;drawStage()}},120);
+
+/* ---------- 音 ---------- */
+const AU={ctx:null,mode:(()=>{try{return localStorage.getItem('anone-snd')||'all'}catch(e){return 'all'}})(),tm:null,cur:null,step:0};
+function actx(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();return AU.ctx}
+function tone(f,t0,d,type,v){const c=AU.ctx;if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03)}
+const NT=n=>440*Math.pow(2,(n-69)/12);
+const SFX={tap:[[84,.03]],good:[[72,.08],[76,.08],[79,.08],[84,.18]],bad:[[57,.12],[52,.22]],mm:[[67,.09],[66,.14]],star:[[84,.06],[88,.06],[91,.06],[96,.24]],lvup:[[72,.09],[76,.09],[79,.09],[84,.12],[79,.08],[84,.34]],tick:[[88,.04],[93,.07]],heart:[[79,.07],[84,.14]],stamp:[[43,.06],[72,.1],[76,.1],[79,.3]],chime:[[76,.4],[72,.4],[74,.4],[67,.7]]};
+function sfx(n){if(AU.mode==='off'||!AU.ctx)return;const c=AU.ctx;let t=c.currentTime+.01;const ch=n==='chime',type=ch?'sine':n==='bad'?'sawtooth':'square';(SFX[n]||[]).forEach(([m,d])=>{tone(NT(m),t,d+(ch?.5:.06),type,ch?.07:n==='tap'?.025:n==='bad'?.03:.045);t+=d})}
+const BGM={day:{sp:.15,m:[72,0,76,79,77,0,76,74,72,0,74,76,74,0,0,0,69,0,72,76,74,0,72,71,72,0,67,69,72,0,0,0],b:[48,0,55,0,53,0,55,0,48,0,55,0,55,0,50,0,45,0,52,0,50,0,55,0,48,0,43,0,48,0,0,0]},
+ calm:{sp:.21,m:[65,0,69,0,72,0,69,0,70,0,69,0,67,0,0,0,65,0,67,0,69,0,72,0,70,0,67,0,65,0,0,0],b:[41,0,0,0,48,0,0,0,46,0,0,0,48,0,0,0,41,0,0,0,45,0,0,0,46,0,0,0,41,0,0,0]},
+ night:{sp:.27,m:[69,0,0,72,0,0,76,0,74,0,72,0,71,0,0,0,69,0,0,67,0,0,64,0,65,0,67,0,69,0,0,0],b:[45,0,0,0,0,0,52,0,50,0,0,0,52,0,0,0,45,0,0,0,0,0,48,0,50,0,0,0,45,0,0,0]}};
+function stopBgm(){clearInterval(AU.tm);AU.tm=null;AU.cur=null}
+function bgm(name){if(AU.mode!=='all'||!AU.ctx){stopBgm();return}if(AU.cur===name)return;stopBgm();AU.cur=name;AU.step=0;const P=BGM[name],c=AU.ctx;AU.tm=setInterval(()=>{if(document.hidden)return;const t=c.currentTime+.02,i=AU.step%P.m.length;if(P.m[i])tone(NT(P.m[i]),t,P.sp*1.7,'triangle',.03);if(P.b[i])tone(NT(P.b[i]),t,P.sp*3,'square',.01);AU.step++},P.sp*1000)}
+const bgmOf=k=>({home:'night',sunset:'night',staff:'calm',study:'calm',kotatsu:'calm'})[k]||'day';
+const sndLabel=()=>AU.mode==='all'?'音 ON':AU.mode==='se'?'効果音のみ':'音 OFF';
+
+/* ---------- ごほうび ---------- */
+function toast(h,k='star'){const T=document.getElementById('toasts');if(!T)return;while(T.children.length>2)T.firstChild.remove();const d=document.createElement('div');d.className='toast '+k;d.innerHTML=h;T.appendChild(d);setTimeout(()=>d.remove(),2600);sfx(k==='lv'?'lvup':k==='heart'?'heart':'star')}
+const need=l=>60+l*40;
+function gainXP(n){const T=S.T;T.xp=(T.xp||0)+n;T.lv=T.lv||1;if(S.dc)S.dc.xp+=n;while(T.xp>=need(T.lv)){T.xp-=need(T.lv);T.lv++;SUBJ.forEach(s=>T.skill[s]+=1);const msg=pick(['子どもの小さな変化に、少し気づきやすくなった。','授業の引き出しがひとつ増えた。','職員室での立ち回りに慣れてきた。','保護者の言葉の奥にあるものが、少し見えるようになった。']);toast(`<b>教師Lv ${T.lv}！</b><br>${msg}`,'lv');diary(`教師Lv${T.lv}になった。${msg}`)}}
+const albumN=()=>K().reduce((a,k)=>a+k.goals.filter(g=>g.done&&g.seen).length,0),albumT=()=>K().reduce((a,k)=>a+k.goals.length,0);
+const ICO={play:['..xxx..','.xwxwx.','xwxxxwx','xxwwwxx','xwxxxwx','.xwxwx.','..xxx..','#e0574b'],watch:['.......','..xxx..','.x...x.','x..k..x','.x...x.','..xxx..','.......','#4a7fc1'],talk:['.xxxxx.','xwwwwwx','xwkwkwx','xwwwwwx','.xxxxx.','..x....','.x.....','#5fae6e'],desk:['.xxxx..','.xwwxx.','.xkkwx.','.xwwwx.','.xkkwx.','.xwwwx.','.xxxxx.','#7b8794'],han:['.......','xxxxxxx','xwwxkkx','xwwxkkx','xxxxxxx','x.....x','xxxxxxx','#ef8a3c'],prep:['xxx.xxx','xwwxwwx','xwwxwwx','xwwxwwx','xwwxwwx','xxx.xxx','...x...','#8b70c6'],greet:['...x...','.x.x.x.','..xxx..','xxxxxxx','..xxx..','.x.x.x.','...x...','#f0b030'],rest:['..xxx..','.xx....','xx.....','xx.....','xx.....','.xx....','..xxx..','#e8c050'],hobby:['...xxxx','...x..x','...x..x','...x..x','.xxx.xx','xxxx.xx','.xx....','#e58bb5'],work:['..xxx..','.x...x.','xxxxxxx','xwwwwwx','xwwwwwx','xwwwwwx','xxxxxxx','#8a5a35'],study:['.....kx','....xxk','...xxx.','..xxx..','.xxx...','wxx....','kw.....','#e0a020'],call:['.xxxxx.','.xkkkx.','.xkkkx.','.xkkkx.','.xkkkx.','.xxwxx.','.xxxxx.','#555555']};
+const ico=n=>{const I=ICO[n];return I?pimg(gridURL(I.slice(0,7),{x:I[7],w:'#ffffff',k:'#333333'}),30,'ico'):''};
+const gb=(a,n,t,s)=>`<button class="gb" data-a="${a}">${ico(n)}<b>${t}</b>${s?`<small>${s}</small>`:''}</button>`;
+function strip(){const T=S.T,lv=T.lv||1,xp=T.xp||0,m=S.M,bar=(v,neg)=>`<i class="${neg?'n':''}"><u style="width:${cl(v)}%"></u></i>`;
+ return `<button class="strip" data-tab="me">${meImg(40)}<span class="sb"><span>余裕${bar(m.yoyu)}</span><span>疲れ${bar(m.hirou,1)}</span><span>やりがい${bar(m.yarigai)}</span></span><span class="lvb"><b>Lv${lv}</b><i><u style="width:${Math.round(xp/need(lv)*100)}%"></u></i><em>★${albumN()}/${albumT()}</em></span></button>`}
+
+/* ---------- 描画 ---------- */
+function header(){
+ const h=$('#hdr');const r=S&&S.T.route?`<span class="chip">${S.T.route==='正規'?'正規採用':'講師'}・${S.T.yrs}年目${S.T.role?'・'+S.T.role:''}${S.T.kenkyu?'・研究主任':''}</span>`:'';
+ h.innerHTML=(S&&S.date&&S.phase!=='title'?`<span class="chip">${jd(S.date)}</span>${r}`:'')+`<button class="chip sndb" data-a="snd">${sndLabel()}</button>`;
+ const tb=$('#tabs');if(!S||!S.kids||S.phase==='title'){tb.innerHTML='';return}
+ tb.innerHTML=[['today','今日'],['class','学級'],['staff','職員室'],['me','わたし'],['diary','日誌']].map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}
+function boardHtml(main,sub,meta){return `<div class="scene"><div class="pxw"><canvas class="pxc" data-scene="${sceneKind()}" width="192" height="108" aria-hidden="true"></canvas></div><div class="board"><div class="d">${main}</div>${sub?`<div class="s">${sub}</div>`:''}${meta?`<div class="m">${meta}</div>`:''}</div></div>`}
+function seats(){return `<div class="card"><h3 style="margin-top:0">座席表</h3><div class="sm">赤い点は気になる子、☆は気にかけている子。席を押すと、あなたが知っていることが見られます。</div><div class="seats">${K().map(k=>`<button class="seat k${k.know.length<2?0:k.know.length<4?1:2}" data-kid="${k.id}">${k.flag?'<i></i>':''}${k.focus?'<b>☆</b>':''}${kidImg(k,28)}<span>${esc(k.n)}</span></button>`).join('')}</div><div class="teach">教卓</div></div>`}
+function meters(){return `<div class="card"><h3 style="margin-top:0">わたしの状態</h3><p class="hand" style="margin:4px 0 10px">${mood()}</p>${Object.keys(MN).map(k=>`<div class="meter"><span>${MN[k]}</span><div class="bar ${NEG.includes(k)?'neg':''}"><span style="width:${S.M[k]}%"></span></div></div>`).join('')}</div>`}
+const btn=(act,t,sub,cls='')=>`<button class="btn ${cls}" data-a="${act}">${t}${sub?`<small>${sub}</small>`:''}</button>`;
+function render(){header();const st=$('#stage');if(!S){st.innerHTML=titleHtml();renderModal();mountScene();return}
+ if(S.phase==='title'){st.innerHTML=titleHtml()}
+ else if(S.tab!=='today'&&S.kids){st.innerHTML=S.tab==='class'?classHtml():S.tab==='staff'?staffHtml():S.tab==='me'?meHtml():diaryHtml()}
+ else st.innerHTML=({create:createHtml,study:studyHtml,senior:seniorHtml,assign:assignHtml,april:aprilHtml,school:dayHtml,weekend:weekendHtml,vac:vacHtml,review:reviewHtml,jinji:jinjiHtml})[S.phase]();
+ renderModal();mountScene();
+ {const vk=S.phase+S.step+S.date+S.tab;if(vk!==S._vk){S._vk=vk;if(!S.auto)window.scrollTo(0,0)}}
+ if(S&&S.auto>0&&!S.q.length&&S.phase==='school'&&S.tab==='today'){clearTimeout(S._t);S._t=setTimeout(autoAct,320)}}
+function titleHtml(){const s=load();return `<div class="title"><div class="scene tt"><div class="pxw"><canvas class="pxc" data-scene="school" width="192" height="108" aria-hidden="true"></canvas></div><div class="board"><h1>せんせい、あのね。</h1><p class="hand" style="font-size:20px;margin:14px 0 0">日本の公立小学校で、教師として生きていく。</p><p style="opacity:.75;font-size:14px;margin:8px 0 0">最高の教師を目指すゲームではありません。悩み、失敗し、子どもに育てられる——あなただけの教師人生の物語です。</p></div></div>
+ <div class="ch" style="max-width:420px;width:100%;margin-top:24px">${btn('new','はじめから','大学4年生の夏、教員採用試験から','pri')}${s?btn('cont','つづきから',`${jd(s.date)}から再開`):''}</div><p class="sm" style="margin-top:16px">プロトタイプ版。進行はこの端末のブラウザに自動保存されます。</p></div>`}
+function createHtml(){const T=S.T;const sb=s=>`<button class="mini ${T.strong.includes(s)?'on':''}" data-a="str:${s}">${s}</button>`,wb=s=>`<button class="mini ${T.weak===s?'on':''}" data-a="weak:${s}">${s}</button>`;
+ return boardHtml('大学4年生の夏','教員採用試験まで、あと少し。','7月下旬')+`<div class="card">${S.today.map(t=>`<p>${t}</p>`).join('')}<h2>あなたについて</h2>
+ <div class="row"><label style="flex:1 1 200px">姓<br><input type="text" id="fam" value="${esc(T.fam)}" maxlength="6"></label><label style="flex:1 1 200px">名<br><input type="text" id="giv" value="${esc(T.giv)}" maxlength="6"></label></div>
+ <h3>得意な教科（2つ）</h3><div class="row">${SUBJ.map(sb).join('')}</div>
+ <h3>苦手な教科（1つ）</h3><div class="row">${SUBJ.map(wb).join('')}</div>
+ <h3>あなたの気質</h3><div class="ch">${[['頑張りすぎ','頑張りすぎる','手を抜くのが下手。満足感は高いが疲れやすい。'],['心配性','心配性','人の気持ちに敏感。そのぶん抱え込みやすい。'],['楽天的','楽天的','切り替えが早い。気づかないこともある。']].map(([k,t,s])=>btn('char:'+k,t,s,T.char===k?'sel':'')).join('')}</div>
+ <h3>教師として大切にしたいこと</h3><div class="ch">${[['寄り添う','一人ひとりに寄り添う'],['けじめ','けじめのある学級をつくる'],['主体性','子どもたちに任せて育てる']].map(([k,t])=>btn('view:'+k,t,'',T.view===k?'sel':'')).join('')}</div>
+ <div class="ch">${btn('startStudy','採用試験の準備をはじめる','','pri')}</div></div>`}
+const STUDY=[['w','筆記試験の勉強','教職教養・専門教養の過去問を解く'],['i','面接の練習','大学の仲間と模擬面接'],['l','模擬授業の練習','指導案を書いて、声に出して授業してみる'],['r','息抜きをする','友達と会う。体を休める']];
+function studyHtml(){const n=S.round,lbl=['7月第4週','8月第1週','8月第2週','8月第3週'][n];const e=S.T.ex;
+ const lv=v=>v>70?'自信がある':v>58?'手応えがある':v>48?'まだ不安':'かなり不安';
+ return boardHtml('採用試験の準備',lbl,`筆記：${lv(e.w)}　面接：${lv(e.i)}　模擬授業：${lv(e.l)}`)+`<div class="card story">${S.today.map(t=>`<p>${t}</p>`).join('')}<h2>${n<2?'1次試験まで':'2次試験まで'}、この1週間をどう過ごす？</h2><div class="ch">${STUDY.map(([k,t,s])=>btn('st:'+k,t,s)).join('')}</div></div>`}
+function seniorHtml(){const P=[['thesis','卒業論文を仕上げる','やり遂げた満足感'],['vol','学習支援ボランティアに通う','算数と国語の教え方が少しわかる'],['trip','友人と卒業旅行に行く','友人との思い出'],['study','教材研究をしておく','授業の引き出しが増える'],['sport','地域のスポーツ少年団を手伝う','体育の指導に少し自信がつく']];
+ return boardHtml('卒業までの日々','10月〜3月','2つ選んでください')+`<div class="card story">${S.today.map(t=>`<p>${t}</p>`).join('')}<h2>卒業までの半年、何に時間を使う？</h2><div class="ch">${P.map(([k,t,s])=>btn('sen:'+k,t,s,S.picks.includes(k)?'sel':'')).join('')}${btn('senDone','決めた','',S.picks.length===2?'pri':'')}</div></div>`}
+function assignHtml(){const sc=S.sc;const r=S.T.route==='正規';
+ return boardHtml('3月下旬',r?'教育委員会から、配属先の連絡が届いた。':'教育委員会から電話。「4月から講師として、担任をお願いできませんか。」',sc.name)+`<div class="card story">
+ <p>${r?`配属先は<b>${sc.name}</b>（${sc.size}）。新規採用教員として、<b>${S.cls.grade}年${S.cls.no}組</b>の担任を任されることになった。初任者研修と担任業務の両立が始まる。`:`「教員が足りなくて…」電話の向こうの声は申し訳なさそうだった。<b>${sc.name}</b>（${sc.size}）で、<b>${S.cls.grade}年${S.cls.no}組</b>の担任。初任者研修はない。わからないことは、自分から聞きに行くしかない。来年の採用試験も受けられる。`}</p>
+ <p class="sm">${sc.size==='小規模校'?'小規模校：教員が少なく、一人が複数の校務分掌を受け持つ。先生同士の距離は近い。':'大規模校：分掌は細かく分かれ、協力者は見つけやすい。ただ、職員室の人間関係は複雑になりがち。'}</p>
+ <div class="ch">${btn('toApril','4月1日、着任する','','pri')}</div></div>`}
+function aprilHtml(){const sc=S.sc;const P=[['room','教室環境を整える','掲示物、名前シール、ロッカー'],['names','名簿と引き継ぎ資料を読み込む','子どもについて少し知る'],['meet','学年の先生と打ち合わせ','同僚との関係'],['plan','4月の授業計画を立てる','最初の数週間の準備']];
+ return boardHtml(`${S.Y}年度　${S.cls.grade}年${S.cls.no}組`,sc.name,`${sc.size}・校長 ${sc.boss.n}先生`)+`<div class="card story">
+ <p>${S.T.yrs===1?'職員室の自分の机。名前の書かれたプレートが、まだ少しよそよそしい。':'新しい年度が始まる。'}</p>
+ <p><b>校務分掌：</b>${sc.bu.map(b=>`${b}（${BU[b].d}）`).join('、')}</p>
+ <p><b>校内研究：</b>「${sc.research.theme}」研究${sc.research.y}年目。${sc.research.y===1?'テーマの理解と実践を始める年。':sc.research.y===2?'実践を深める年。':'成果をまとめる年。'}<span class="sm">（職員の取り組みは「${sc.research.mood}」らしい）</span></p>
+ <p><b>校長：</b>${sc.boss.n}先生。${BOSS[sc.boss.style]}</p>
+ <h2>始業式まで、何を優先する？（2つ）</h2><div class="ch">${P.map(([k,t,s])=>btn('apr:'+k,t,s,S.picks.includes(k)?'sel':'')).join('')}${btn('aprDone','始業式へ','',S.picks.length===2?'pri':'')}</div></div>`}
+function dayHtml(){const st=S.step;
+ const time={morning:'7:50 出勤',break:'10:25 中休み',lunch:'12:20 給食・昼休み',after:hm(S.clock||945)+' 放課後',home:hm(S.clock||1080)+' 帰宅'}[st];
+ let ch='';
+ if(st==='morning')ch=gb('m:greet','greet','子どもを迎える','様子が見える')+gb('m:desk','desk','職員室で事務','仕事が進む')+gb('m:prep','prep','授業を見直す','授業が良くなる');
+ if(st==='break')ch=gb('b:play','play','校庭で遊ぶ','仲良くなる・疲れる')+gb('b:watch','watch','様子を見る','関係に気づく')+gb('b:talk','talk','個別に話す','一人とじっくり')+gb('b:desk','desk','職員室で仕事','教室は見えない');
+ if(st==='lunch')ch=gb('l:han','han','班をまわる','会話から知る')+gb('l:play','play','外で遊ぶ','仲良くなる・疲れる')+gb('l:desk','desk','職員室で仕事','仕事が進む');
+ if(st==='home'){const late=S.clock>20*60;ch=gb('h:rest','rest','早く寝る','疲れがとれる')+gb('h:hobby','hobby','趣味の時間',late?'もう遅い':'余裕が戻る')+gb('h:work','work','持ち帰り仕事','60分進む')+(S.T.route==='講師'?gb('h:study','study','試験勉強','採用試験へ'):gb('h:call','call','家族・友人に連絡','つながり'))}
+ const all=S.today.filter(Boolean),fresh=all.slice(S.mark||0),fmt=t=>/^<(p|ul|div)/.test(t)?t:`<p>${t}</p>`;
+ const ttl={morning:'朝、どうする？',break:'中休み、どうする？',lunch:'昼、どうする？',after:'放課後',home:'夜、どうする？'}[st];
+ return `<div class="play"><div class="scene2"><canvas class="pxc" data-scene="${sceneKind()}" width="192" height="108" aria-hidden="true"></canvas><span class="bdg l">${jd(S.date)}　${head()||time}</span><span class="bdg r">${S.cls.grade}年${S.cls.no}組</span></div>${strip()}
+ ${fresh.length?`<div class="hl story">${fresh.map(fmt).join('')}</div>`:''}
+ <div class="act"><h2>${ttl}</h2>${st==='after'?afterHtml():`<div class="gg">${ch}</div><div class="row" style="margin-top:10px"><button class="mini" data-a="auto:1">おまかせで今日を進める</button><button class="mini" data-a="auto:5">5日進める</button></div>`}</div>
+ ${all.length>fresh.length?`<details class="card log"><summary>今日のできごと（${all.length}）</summary><div class="story">${all.map(fmt).join('')}</div></details>`:''}${arcCard()}</div>`}
+function afterHtml(){const c=S.clock,over=c>16*60+45;const ts=S.tasks.filter(t=>t.cost>0).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+ const due=t=>!t.due?'<span class="sm">期限なし・たまるほど負担</span>':t.due<=S.date?'<span class="sm over">今日まで</span>':`<span class="sm">${jd(t.due)}まで</span>`;
+ return `<div class="row" style="justify-content:space-between"><span class="clock ${over?'over':''}">${hm(c)}</span><span class="sm">定時 16:45 ／ 未処理 約${Math.round(pendingMin()/6)/10}時間</span></div>
+ <h3>明日の授業準備</h3>${S.prepDone?'<p class="sm">準備は決めた。</p>':`<div class="row">${[['full','じっくり教材研究（90分）'],['norm','流れを確認（45分）'],['share',S.sc.size==='大規模校'?'学年共有の教材を使う（15分）':'前年度の資料を使う（15分）'],['none','今日はしない']].map(([k,t])=>`<button class="mini" data-a="prep:${k}">${t}</button>`).join('')}</div>`}
+ <h3>たまっている仕事</h3>${ts.length?ts.map(t=>`<div class="task"><div><b>${esc(t.label)}</b>　約${t.cost}分<br>${due(t)}</div><div class="row"><button class="mini" data-a="t:${t.id}:full">やる</button><button class="mini" data-a="t:${t.id}:min">最低限</button><button class="mini" data-a="t:${t.id}:ask">相談</button></div></div>`).join(''):'<p class="sm">いまは特になし。珍しい。</p>'}
+ <h3>同僚と話す（15分）</h3><div class="row">${S.sc.cols.slice(0,6).map((x,i)=>`<button class="mini" data-a="chat:${i}">${esc(x.n)}先生</button>`).join('')}</div>
+ <div class="ch">${btn('leave',c>=21*60?'警備の時間。帰るしかない':'今日はここまでにして帰る',over?`${Math.floor((c-16*60-45)/60)}時間${(c-16*60-45)%60}分の時間外`:'定時で帰れる','pri')}</div>`}
+function weekendHtml(){const A=[['rest','ゆっくり休む'],['hobby','趣味を楽しむ'],['friend','友人と会う'],['family','家族と過ごす'],['out','出かける・小旅行'],['school','学校に行って仕事（休日出勤）'],['prep','家で来週の授業準備'],...(S.T.route==='講師'?[['study','採用試験の勉強']]:[])];
+ const n=S.wkDays,rep=S.tasks.find(t=>t.kind==='report');
+ return boardHtml(jd(S.date),n===2?'週末':'休日','')+`<div class="card story">
+ ${S.invite?`<p>友人からLINE。「${pick(['土曜、ごはん行かない？','久しぶりに会おうよ','今度の休み、空いてる？'])}」</p>`:''}${rep?`<p class="over">通知表がまだ終わっていない（約${rep.cost}分）。期限は${jd(rep.due)}。</p>`:''}<p class="sm">未処理の仕事：約${Math.round(pendingMin()/6)/10}時間。${mood()}</p>
+ <h2>${n===2?'土日の過ごし方（2つ選ぶ・同じものを2回でも可）':'この休日の過ごし方'}</h2><div class="ch">${A.map(([k,t])=>btn('wk:'+k,t,S.picks.filter(x=>x===k).length?'選択済み×'+S.picks.filter(x=>x===k).length:'')).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="mini" data-a="wkReset">選び直す</button>${S.picks.length?`<span class="sm">選択：${S.picks.map(p=>A.find(a=>a[0]===p)[1]).join('、')}</span>`:''}</div>
+ <div class="ch">${btn('wkDone','休日を過ごす','',S.picks.length===n?'pri':'')}</div></div>`}
+function vacHtml(){const sum=S.vac==='summer';const A=[['train','研修に参加する','授業力が上がる'],['study','教材研究をする','2学期以降の準備が楽になる'],['trip','旅行に行く','心の余裕が大きく戻る'],['rest','ゆっくり休む','体を休める'],['work','たまった仕事を片付ける','未処理の仕事が減る'],['family','帰省して家族と過ごす','家族との時間']];
+ const ex=sum&&S.T.route==='講師'?`<p><b>採用試験</b>　働きながら受けた1次試験は、${S.exam1?'<b>通過</b>した。8月には2次試験がある。結果は10月に届く。':'<b>不合格</b>だった。'}</p>`:'';
+ return boardHtml(sum?'夏休み':'冬休み',sum?'子どもたちのいない学校は、驚くほど静かだ。':'年の瀬。',sum?'7月21日〜8月31日':'12月25日〜1月7日')+`<div class="card story">${ex}<p class="sm">夏休みは教師の休みではない。研修、プール指導、2学期の準備。それでも、ふだんより少し息がつける。</p>
+ <h2>${sum?'3つ':'1つ'}選んでください</h2><div class="ch">${A.map(([k,t,s])=>btn('vac:'+k,t,s,S.picks.includes(k)?'sel':'')).join('')}${btn('vacDone',sum?'2学期へ':'3学期へ','',S.picks.length===(sum?3:1)?'pri':'')}</div></div>`}
+function reviewHtml(){const y=S.yr,ks=K();
+ const tr=ks.reduce((a,k)=>a+k.trust,0)/30;
+ const byKid={};y.gs.forEach(g=>{(byKid[g.id]=byKid[g.id]||[]).push(g.t)});const top=Object.entries(byKid).sort((a,b)=>b[1].length-a[1].length).slice(0,3);
+ const un=ks.filter(k=>k.hurt>=3);const cols=S.sc.cols.slice().sort((a,b)=>(b.aff+b.trust)-(a.aff+a.trust));
+ const aps=Object.entries(y.aps).sort((a,b)=>b[1]-a[1]);const L=y.les;
+ const mem=S.diary.filter(d=>d.c==='grow'&&d.d>=`${S.Y}-04-01`).slice(0,4);
+ const letterKid=ks.slice().sort((a,b)=>b.trust-a.trust)[0];if(!S.letter)S.letter=pick(LET);const us=S.unseen.slice(0,2);
+ return boardHtml(`${S.Y}年度　ふりかえり`,`${S.cls.grade}年${S.cls.no}組の1年間`,S.sc.name)+`<div class="card story">
+ <h3>子どもたちとの関係</h3><p>${tr>60?'1年の終わり、子どもたちは安心してあなたに話しかけてくるようになっていた。':tr>48?'近づけた子もいれば、最後まで距離のあった子もいる。30人全員と同じように関われたわけではない。':'振り返ると、子どもたちとの間には、最後まで見えない壁があった気がする。'}</p>
+ <h3>成長を感じた子どもたち</h3>${top.length?top.map(([id,t])=>`<p class="grow">${t[0]}</p>`).join(''):'<p>はっきりと「育った」と感じた瞬間は、少なかったかもしれない。</p>'}
+ <h3>気づけなかった成長</h3><p>あなたが見ていないところで、子どもたちは少なくとも<b>${y.gu}回</b>、何かを乗り越えていた。</p>${us.map(u=>`<p class="sm">いま思えば——${u.t}</p>`).join('')}
+ <h3>印象に残った出来事</h3>${mem.length?mem.map(m=>`<p>${jd(m.d)}　${m.t}</p>`).join(''):'<p>毎日が慌ただしく、気づけば年度末だった。</p>'}
+ <h3>解決できなかったこと</h3><p>${un.length?`${un.map(k=>k.n+'さん').join('、')}の抱えていたものには、最後まで十分に向き合えなかった。`:'大きな問題は表に出なかった。ただ、それが「何もなかった」ことを意味するとは限らない。'}<br><span class="sm">解決できなかったことと、教師として失敗したことは、同じではない。</span></p>
+ <h3>同僚との関係</h3><p>${cols[0].n}先生には何度も助けられた。${cols[cols.length-1].aff<40?`${cols[cols.length-1].n}先生とは、最後までうまく距離がつかめなかった。`:''}</p>
+ <h3>授業と教育観</h3><p>手応えを感じた授業は${L.great}回。子どもが夢中になった授業は${L.flow+L.unexp}回、うまく伝わらなかった授業は${L.fail}回。${aps.length?`困ったとき、あなたは「${APN[aps[0][0]]||aps[0][0]}」ことが多かった。`:''}${S.T.view==='けじめ'&&(y.aps.private||0)>(y.aps.strict||0)?'けじめを大切にしたいと思っていたのに、気づけば一人ひとりと話す時間を選んでいた。':''}</p>
+ ${S.T.vh&&S.T.vh[0]&&aps.length&&S.T.vh[0]!==aps[0][0]?`<h3>教育観の変化</h3><p>1年目のあなたは、困ったとき「${APN[S.T.vh[0]]||S.T.vh[0]}」ことが多かった。今年は「${APN[aps[0][0]]||aps[0][0]}」ことが増えている。</p>`:''}${kouhai()?`<h3>後輩の先生</h3><p>${kouhai().c.n}先生の相談に乗ったのは${S.yr.mentor||0}回。${kouhai().k.gen<25?'最近、表情が暗い。このまま続けられるだろうか。':kouhai().k.gen>65?'このごろは、自分から子どもの話をしに来るようになった。':'悩みながらも、なんとか踏みとどまっている。'}</p>`:''}${S.T.role==='学年主任'?'<p>学年主任として、自分のクラスだけでなく学年全体を見る1年だった。</p>':''}${(S.stories||[]).filter(x=>x.y===S.Y).length?`<h3>今年の物語</h3>${S.stories.filter(x=>x.y===S.Y).map(x=>`<p${x.i===0?' class="grow"':''}>「${x.ti}」　${x.t}</p>`).join('')}`:''}<h3>仕事と私生活</h3><p>時間外勤務は年間およそ${Math.round(y.ot/60)}時間。休日出勤は${y.wkw}日。友人の誘いを断ったのは${y.dec}回。${y.crisis?`体調を崩して休んだことが${y.crisis}回あった。`:''}</p>
+ ${S.cls.grade===6?`<p class="grow">卒業式。一人ひとりの名前を呼ぶ声が、最後は少し震えた。体育館を出ていく30人の背中を、見えなくなるまで見送った。</p>`:''}<p class="grow">${S.cls.grade===6?'式のあと':'修了式のあと'}、${letterKid.n}さんが小さな手紙をくれた。<br>「せんせい、あのね。${S.letter}」</p>
+ <div class="ch">${btn('toJinji','来年度の希望を出す','','pri')}</div></div>`}
+function classHtml(){return `<div class="card"><div class="row" style="justify-content:space-between"><h2>${S.cls.grade}年${S.cls.no}組</h2><b class="hand">成長アルバム ★${albumN()}/${albumT()}</b></div><p class="sm">顔を押すと、知っていることと見届けた成長が見られます。赤い点は気になる子。</p><div class="album">${K().map(k=>`<button class="al" data-kid="${k.id}">${k.flag?'<i></i>':''}${kidImg(k,36)}<span>${esc(k.n)}</span><em>${k.goals.map(g=>g.done&&g.seen?'★':'☆').join('')}</em></button>`).join('')}</div></div>`}
+function staffHtml(){const sc=S.sc;const w=(v,a,b)=>v>65?a:v<35?b:'ふつう';
+ return boardHtml('職員室',sc.name,`${sc.size}・研究「${sc.research.theme}」`)+`<div class="card"><p><b>校長 ${sc.boss.n}先生</b>　${BOSS[sc.boss.style]}<br><span class="sm">あなたへの評価：${w(sc.boss.trust,'信頼されている','心配されている')}</span></p><p><b>教頭 ${sc.vice}先生</b>　提出物の締め切りに厳しい。</p></div>
+ <div class="card">${sc.cols.map(c=>`<div class="kid"><b>${colImg(c,40)}<br>${esc(c.n)}先生<br><span class="sm">${c.role}</span></b><div class="note">${c.met>=2?`<b>${CT[c.t].t}</b>　${CT[c.t].d}`:'まだよくわからない。'}<br>相性：${w(c.aff,'話しやすい','気をつかう')}・仕事上の信頼：${w(c.trust,'厚い','まだ薄い')}・教育観：${w(c.view,'近い','違う')}・協力：${w(c.coop,'頼れる','頼みにくい')}・影響力：${w(c.infl,'大きい','小さい')}</div></div>`).join('')}</div>`}
+function meHtml(){const T=S.T,lv=v=>v>70?'得意':v>55?'まずまず':v>40?'ふつう':'苦手';
+ return boardHtml(`${esc(T.fam)} ${esc(T.giv)} 先生`,`${T.route==='正規'?'正規採用':'講師'}・${T.yrs}年目`,`${S.sc.name}`)+`<div class="grid"><div><div class="card row">${meImg(72)}<p class="hand" style="margin:0;flex:1">${mood()}</p></div>${meters()}<div class="card"><h3 style="margin-top:0">暮らし</h3>${[['friend','友人とのつながり'],['family','家族との時間'],['hobby','趣味']].map(([k,t])=>`<div class="meter"><span>${t}</span><div class="bar"><span style="width:${cl(S.L[k])}%"></span></div></div>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-top:0">教科の指導力</h3>${SUBJ.map(s=>`<div class="meter"><span>${s}</span><div class="bar"><span style="width:${cl(T.skill[s])}%"></span></div></div><div class="sm" style="text-align:right;margin-top:-4px">${lv(T.skill[s])}</div>`).join('')}
+ <h3>校務分掌</h3><p>${S.sc.bu.map(b=>`${b}：${BU[b].d}`).join('<br>')}</p>
+ <h3>セーブ</h3><p class="sm">毎日の終わりに自動保存されます。</p><button class="mini" data-a="reset">最初からやり直す</button></div></div>`}
+function diaryHtml(){return boardHtml('日誌','書き留めておきたいこと','')+`<div class="card">${S.diary.length?S.diary.slice(0,120).map(d=>`<div class="diary ${d.c}"><span class="sm">${jd(d.d)}</span><br>${d.t}</div>`).join(''):'<p class="sm">まだ何も書かれていない。</p>'}</div>`}
+function kidHtml(k){const g=k.goals.filter(x=>x.done&&x.seen);const tw=k.know.length<2?'まだよくわからない':k.trust>62?'安心して話しかけてくる':k.trust>48?'普通に話せている':'少し距離がある気がする';
+ return `<div class="row">${kidImg(k,72)}<h2>${esc(k.n)} ${esc(k.g)}さん</h2></div><p class="sm">あなたとの関係：${tw}　／　評価のための記録：${k.ev>=8?'十分':k.ev>=4?'ある程度':'少ない'}</p>
+ <h3>わかっていること</h3>${k.know.length?k.know.map(x=>`<p>・${noteText(k,x)}</p>`).join(''):'<p class="sm">まだよく知らない。観察したり、話したりすると少しずつわかる。</p>'}
+ ${g.length?`<h3>見届けた成長</h3>${g.map(x=>`<p class="grow">${GOALS[x.k].t(k)}</p>`).join('')}`:''}
+ ${k.support?`<p class="sm">個別の支援：${k.support>1?'校内で方針を共有している':'配慮を始めている'}</p>`:''}
+ <div class="ch">${btn('focus:'+k.id,k.focus?'気にかけるのをやめる':'☆ 気にかけておく','気にかけている子は成長に気づきやすく、関わりも増える（最大5人）')}
+ ${k.know.includes('needs')&&k.support<2?btn('case:'+k.id,'コーディネーターに相談する','ケース会議の仕事（45分）が増える'):''}
+ ${btn('pcall:'+k.id,'保護者に連絡する','保護者対応の仕事（20分）が増える')}${btn('close','閉じる')}</div>`}
+function renderModal(){const o=$('#ov');
+ if(S&&S.kv!=null){o.innerHTML=`<div class="ov"><div class="modal">${kidHtml(K()[S.kv])}</div></div>`;return}
+ if(S&&S.pk){o.innerHTML=`<div class="ov"><div class="modal"><h2>${S.pk.title}</h2><div class="seats">${K().map(k=>`<button class="seat k${k.know.length<2?0:1}" data-pk="${k.id}">${k.flag?'<i></i>':''}${kidImg(k,28)}<span>${esc(k.n)}</span></button>`).join('')}</div></div></div>`;return}
+ if(S&&S.q.length){const e=S.q[0];if(e.snd&&!e.played){e.played=1;setTimeout(()=>sfx(e.snd),150)}const pics=(e.kids&&e.kids.length)||e.col!=null||e.alum?'<canvas class="pxc stg" width="48" height="21" aria-hidden="true"></canvas>':(e.me?meImg(56):'');o.innerHTML=`<div class="ov"><div class="modal">${pics?`<div class="pxrow">${pics}</div>`:''}<h2>${e.title}</h2><p>${e.text}</p>${e.res?`<div class="res">${e.res}</div><div class="ch">${btn('evClose','続ける','','pri')}</div>`:`<div class="ch">${e.ch.map((c,i)=>btn('ev:'+i,c.t)).join('')}</div>`}</div></div>`;mountStage(e);return}
+ o.innerHTML=''}
+function pickKid(title,cb){S.pk={title,cb};renderModal()}
+
+/* ---------- 年度 ---------- */
+function setupYear(){S.T.yrs++;S.arcs=null;S.arcTerm=null;S.yr={ot:0,wkw:0,dec:0,crisis:0,gs:[],gu:0,unres:0,les:{great:0,flow:0,unexp:0,flat:0,fail:0},aps:{}};S.unseen=[];S.tasks=[];S.done={};S.examTaken=false;S.prepBank=0;S.eventPrep=null;S.researchPrep=null;
+ const hb=S.cls&&S.cls.hen;S.obs=new Set();S.hid=[];S.letter=null;S.cls={hb,grade:S.cls?.next||ri(1,6),no:S.cls?.nextNo||ri(1,cpg()),mood:55};if(S.keep)carryKids(S.keep);else genKids();if(S.cls.hb==='bal')S.cls.mood=62;if(S.cls.hb==='friend')K().forEach(k=>k.safe+=4);addKouhai();S.tt=genTT(S.cls.grade);S.date=`${S.Y}-04-01`;S.phase='april';S.picks=[]}
+function nextYear(){const T=S.T,J=(S.jj&&S.jj.res)||{};S.Y++;const move=!!J.move;
+ if(T.route==='講師'&&T.passed){T.route='正規';T.shoninken=true;diary('正規採用の教員として、新しい学校に着任した。')}else T.shoninken=false;T.passed=false;
+ const keep=J.mochi&&!move?(J.allKeep?K().slice():henKeep(J.hen,cl(Math.round(30/cpg())+ri(-2,2),6,20))):null;
+ if(move){genSchool();T.schoolYrs=0;if(T.role==='学年主任'){T.role='';}}else{S.sc.research.y=S.sc.research.y%3+1;S.sc.bu=J.bu||S.sc.bu}
+ if(J.kenkyu&&!S.sc.bu.includes('研究'))S.sc.bu=['研究',...S.sc.bu].slice(0,Math.max(1,S.sc.bu.length));
+ T.schoolYrs=(T.schoolYrs||0)+1;S.cls.next=J.grade||ri(1,6);S.cls.nextNo=0;S.M.hirou=15;S.M.yoyu=Math.max(S.M.yoyu,60);
+ S.keep=keep;setupYear();S.keep=null;S.jj=null;
+ if(keep)diary(J.allKeep?`持ち上がり。同じ30人と${S.cls.grade}年生へ。`:`クラス替え。新しい名簿には、去年の教室にいた${keep.length}人の名前があった。`,'grow');
+ save();render()}
+function carryKids(keep){const oldRel=S.rel;genKids();const g=S.cls.grade,subs=subjList(g);
+ const used=new Set(keep.map(k=>k.n));
+ keep.forEach((ok,i)=>{const k=JSON.parse(JSON.stringify(ok));k.id=i;k.ev=0;k.focus=false;k.esc=0;k.prev=1;k.trust=50+(ok.trust-50)*.7;
+  if(!subs.includes(k.weak))k.weak=pick(subs.filter(s=>s!==k.strong));if(!subs.includes(k.strong))k.strong=pick(subs.filter(s=>s!==k.weak));
+  k.goals=k.goals.map(x=>x.done?{k:pick(Object.keys(GOALS)),p:R()*.3,done:false,seen:false}:x);S.kids[i]=k});
+ for(let i=keep.length;i<30;i++){if(used.has(S.kids[i].n)){S.kids[i].n=FAM.find(f=>!used.has(f)&&!S.kids.some(x=>x.n===f))||S.kids[i].n}used.add(S.kids[i].n)}
+ keep.forEach((a,i)=>keep.forEach((b,j)=>{if(i!==j)S.rel[i][j]=oldRel[a.id][b.id]}));
+ const perm=shuf([...Array(30).keys()]),ks=perm.map(p=>S.kids[p]),rl=perm.map(a=>perm.map(b=>S.rel[a][b]));ks.forEach((k,i)=>k.id=i);S.kids=ks;S.rel=rl}
+
+/* ---------- 年度末の人事 ---------- */
+function cpg(){return S.sc.cpg||(S.sc.size==='小規模校'?1:3)}
+function henKeep(h,n){const ks=K();let keep=shuf(ks).slice(0,n);
+ if(h==='friend'){keep.slice().forEach(k=>{const f=bestFriend(k);if(f!=null&&!keep.includes(ks[f])&&keep.length){const i=keep.findIndex(x=>x!==k&&bestFriend(x)!==k.id&&!(x.know||[]).includes('hurt'));if(i>=0)keep[i]=ks[f]}})}
+ const known=new Set(ks.filter(k=>k.know.includes('hurt')).map(k=>k.id));
+ keep=keep.map(k=>{const c=JSON.parse(JSON.stringify(k));if(h==='sep'&&known.has(k.id))c.hurt=0;else if(k.hurt>0)c.hurt=Math.max(0,k.hurt-(h==='friend'?2:1));return c});
+ if(h==='bal')S.cls.balBoost=1;return keep}
+
+function archiveClass(){S.alumni=S.alumni||[];K().forEach(k=>{if(k.trust>55||k.goals.some(g=>g.done&&g.seen))S.alumni.push({n:k.n,g:k.g,sex:k.sex,y:S.Y,gr:S.cls.grade,sc:S.sc.name})});S.alumni=S.alumni.slice(-90)}
+function toJinji(){if(!S.jj){if(S.arcs)S.arcs.filter(x=>!x.done).forEach(x=>arcEnd(x,true));archiveClass();const a=Object.entries(S.yr.aps).sort((x,y)=>y[1]-x[1])[0];S.T.vh=S.T.vh||[];S.T.vh.push(a?a[0]:'');
+  const o=kouhai();if(o&&o.k.gen<15){S.sc.cols.splice(o.ci,1);diary(`${o.c.n}先生は、年度末で学校を去ることになった。最後に「先輩、ありがとうございました」と頭を下げた。`);S.M.muryoku+=6;S.kouhai=null}
+  else if(o){o.k.yrs=(o.k.yrs||0)+1;if(o.k.yrs>=2){diary(`${o.c.n}先生は、もう立派な${o.k.sk>55?'中堅の先生':'先生'}だ。`,'grow');S.kouhai=null}}
+  S.jj={step:0,grade:'any',bu:'any',move:'stay'}}
+ S.phase='jinji';render()}
+function jjSubmit(){const T=S.T,b=S.sc.boss,J=S.jj,p=cl(30+b.trust/2+(T.yrs>=3?10:0))/100,res={txt:[]},g=S.cls.grade,rng={low:[1,2],mid:[3,4],high:[5,6]};
+ if(J.grade==='mochi'&&g<6&&R()<p+.2){res.grade=g+1;res.mochi=true;res.allKeep=cpg()===1;res.txt.push(`来年度も、${g+1}年生の担任として持ち上がる。${res.allKeep?'単学級なのでクラス替えはない。30人そのまま、もう1年。':`${g}年生は${cpg()}クラス。クラス替えがあるので、今のクラスから引き続き担任するのは${Math.round(30/cpg())}人ほどになる。`}`)}
+ else if(rng[J.grade]&&R()<p){const[a,c]=rng[J.grade];res.grade=ri(a,c);res.txt.push(`希望どおり、${res.grade}年生の担任。`)}
+ else{res.grade=ri(1,6);res.txt.push(J.grade==='any'?`来年度は${res.grade}年生の担任。`:`希望は通らず、${res.grade}年生の担任になった。「学校の事情でね」と校長は言った。`)}
+ if(T.route==='講師'){res.move=T.passed||R()<.6;res.txt.push(T.passed?'採用試験に合格したので、正規教員として新しい学校へ移る。':res.move?'講師の任用は1年ごと。来年度は別の学校で勤務することになった。':'来年度も、この学校で講師として勤務できることになった。')}
+ else{const sy=T.schoolYrs||1;res.move=sy>=6||(J.move==='go'&&R()<.7)||(J.move!=='go'&&sy>=3&&R()<.12);res.txt.push(res.move?(J.move==='go'?'異動希望が通った。新しい学校で勤務することになる。':sy>=6?'在籍年数の決まりで、異動の内示を受けた。':'思いがけず、異動の内示を受けた。'):'来年度もこの学校に残る。')}
+ if(res.move&&res.mochi){res.mochi=false;res.txt[0]=`新しい学校では、${res.grade}年生の担任。`}
+ if(!res.move&&cpg()>1)res.hen=1;
+ if(!res.move){const n=S.sc.size==='小規模校'?3:1;let bu=shuf(Object.keys(BU)).slice(0,n);if(J.bu!=='any'&&R()<p+.1){bu=[J.bu,...bu.filter(x=>x!==J.bu)].slice(0,n);res.txt.push(`校務分掌は希望どおり「${J.bu}」。`)}else res.txt.push(`校務分掌は「${bu.join('・')}」。${J.bu!=='any'?'希望は通らなかった。':''}`);res.bu=bu}
+ if(T.route==='正規'&&!res.move&&T.yrs>=4&&T.role!=='学年主任'&&b.trust>40&&R()<.45+(T.yrs-4)*.08)res.offer='shunin';
+ else if(T.route==='正規'&&!res.move&&T.yrs>=6&&!T.kenkyu&&R()<.35)res.offer='kenkyu';
+ J.res=res;J.step=1;render()}
+function jjOffer(yes){const J=S.jj.res,T=S.T,b=S.sc.boss;
+ if(J.offer==='shunin'){if(yes){T.role='学年主任';b.trust+=5;J.txt.push('学年主任を引き受けた。学年の先生たちをまとめる立場になる。');diary('学年主任を任された。','grow')}else{b.trust-=3;J.txt.push('学年主任は、今回は辞退した。校長は少し残念そうだった。')}}
+ if(J.offer==='kenkyu'){if(yes){T.kenkyu=true;J.kenkyu=true;S.sc.research.mood=R()<.5?'全体で協力':S.sc.research.mood;J.txt.push('研究主任を引き受けた。学校全体の授業づくりを引っ張る役だ。');diary('研究主任を任された。','grow')}else J.txt.push('研究主任は辞退した。')}
+ J.offer=null;J.answered=1;render()}
+function jinjiHtml(){const J=S.jj,T=S.T,g=S.cls.grade,opt=(k,v,t,s)=>btn(`jj:${k}:${v}`,t,s,J[k]===v?'sel':'');
+ if(J.step===0){const bus=Object.keys(BU);
+  return boardHtml('来年度の希望調査','校長室の前に、提出箱が置かれている。','3月下旬')+`<div class="card story"><p>来年度に向けて、校長に希望を出す。希望が通るとは限らない。校長からの信頼が厚いほど通りやすい。</p>
+  <h3>担任したい学年</h3><div class="ch">${g<6?opt('grade','mochi',`持ち上がり（今の子どもたちと${g+1}年生へ）`,'クラス替えがあるかもしれない'):''}${opt('grade','low','低学年（1・2年）','')}${opt('grade','mid','中学年（3・4年）','')}${opt('grade','high','高学年（5・6年）','')}${opt('grade','any','特に希望はない','')}</div>
+  <h3>校務分掌</h3><div class="row">${['any',...bus].map(b=>`<button class="mini ${J.bu===b?'on':''}" data-a="jj:bu:${b}">${b==='any'?'特に希望なし':b}</button>`).join('')}</div>
+  ${T.route==='正規'?`<h3>異動</h3><div class="ch">${opt('move','stay','この学校に残りたい',`この学校で${T.schoolYrs||1}年目`)}${opt('move','go','異動したい','新しい環境で働いてみたい')}</div>`:'<p class="sm">講師の任用は1年ごと。来年度どこで働くかは、教育委員会からの連絡を待つしかない。</p>'}
+  <div class="ch">${btn('jjSubmit','希望を提出する','','pri')}</div></div>`}
+ const off=J.res.offer;
+ return boardHtml('内示','校長室に呼ばれた。',`${S.sc.boss.n}校長`)+`<div class="card story">${J.res.txt.map(t=>`<p>${t}</p>`).join('')}
+  ${off==='shunin'?`<p class="grow">「来年度、学年主任をお願いできないかな。あなたなら、学年をまとめられると思う」</p><div class="ch">${btn('jjOffer:1','引き受ける','学年会の運営や若手の相談が増える。チームで動きやすくなる')}${btn('jjOffer:0','今回は辞退する','')}</div>`:''}
+  ${off==='kenkyu'?`<p class="grow">「研究主任を任せたい。学校の研究を、あなたの色で引っ張ってほしい」</p><div class="ch">${btn('jjOffer:1','引き受ける','研究の仕事が年間を通して増える。授業力も伸びる')}${btn('jjOffer:0','今回は辞退する','')}</div>`:''}
+  ${off?'':J.res.hen&&!J.hen?`<h3>学級編成会議</h3><p>3月末、${g}年の担任で集まり、来年度のクラス分けを決める。名簿を何度も並べ替える。あなたは何を一番大事にする？</p><div class="ch">${btn('hen:sep','気になる関係の子どうしを離す','あなたが気づいている「しんどい関係」だけが配慮される')}${btn('hen:friend','一人で不安な子には、仲の良い子を一人つける','新しいクラスでの安心につながる')}${btn('hen:bal','学力・男女・リーダー役のバランスを優先する','クラスの雰囲気が安定しやすい')}${btn('hen:any','学年主任や他の先生の案に任せる','時間はかからない')}</div>`:`${J.henTxt?`<p class="grow">${J.henTxt}</p>`:''}<div class="ch">${btn('nextYear','新年度へ','','pri')}</div>`}</div>`}
+
+/* ---------- 後輩・元担任の子・追加の出来事 ---------- */
+function kouhai(){const k=S.kouhai;if(!k||!S.sc)return null;const ci=S.sc.cols.findIndex(c=>c.n===k.n);return ci<0?null:{k,ci,c:S.sc.cols[ci]}}
+function addKouhai(){if(S.T.yrs<3||kouhai()||R()>.85)return;const n=pick(TFAM.filter(x=>!S.sc.cols.some(c=>c.n===x)&&x!==S.sc.boss.n&&x!==S.sc.vice));if(!n)return;
+ S.sc.cols.unshift({n,t:CT.length-1-ri(0,1),role:R()<.6?'初任者':'講師（1年目）',aff:65,trust:40,view:50,coop:55,infl:15,met:2});S.kouhai={n,gen:60,sk:30,yrs:0};
+ diary(`新しく${n}先生が着任した。教員になって1年目。気づけば、自分が「先輩」と呼ばれる側になっていた。`,'grow')}
+function evKouhai(){const o=kouhai();if(!o)return null;const{k,ci,c}=o;let v;
+ if(k.gen<30)v={text:`${c.n}先生が、誰もいない教室でうつむいていた。「…わたし、この仕事に向いてないのかもしれません」`,ch:[['じっくり話を聞く（30分）',30,10,'「ひとりで抱えなくていいよ」と言うと、少しだけ顔を上げた。'],['管理職に相談し、学校として支える',0,6,'校長が仕事の一部を調整してくれることになった。'],['「1年目はみんなそうだよ」と励ます',0,2,'「…はい」と小さく笑った。届いたかどうかは、わからない。']]};
+ else if(R()<.4)v={skill:1,text:`${c.n}先生が「授業がうまくいかなくて…。子どもたちが話を聞いてくれないんです」と相談してきた。`,ch:[['明日、自分の授業を見に来てもらう（準備に30分）',30,6,'翌日、教室の後ろで必死にメモを取っていた。「待つ時間の長さが全然違いました」'],['指導案を一緒に考える（45分）',45,8,'二人で夜まで教材を広げた。教えているつもりが、自分も新しい発見をした。'],['「まずは自分でやってみて」と見守る',0,-3,'「…わかりました」。翌週も、その教室は騒がしかった。']]};
+ else if(R()<.5)v={text:`${c.n}先生が保護者との電話を終えて、青い顔で席に戻ってきた。`,ch:[['一緒に返事を考える（30分）',30,7,'文面を一緒に考えた。「先輩がいてよかったです」'],['学年主任・管理職につなぐ',0,4,'学校として対応することになった。ほっとした表情を見せた。'],['自分の仕事を優先する',0,-5,'気にはなったが、声をかけられなかった。']]};
+ else v={text:`${c.n}先生が「先輩、これ手伝いましょうか？」と声をかけてくれた。`,ch:[['ありがたく甘える（仕事が30分減る）',-30,3,'いつの間にか、頼れる同僚になりつつある。'],['「自分の仕事を大事にして」と断る',0,1,'「はい！」と元気よく戻っていった。']]};
+ return{col:ci,title:'後輩の先生',text:v.text,ch:v.ch.map(([t,m,g,res])=>({t,f:()=>{if(m>0)addTask('favor',`${c.n}先生のサポート`,m,S.date,{col:ci});if(m<0)reduceTop(-m);k.gen=cl(k.gen+g);if(g>0){k.sk=cl(k.sk+3);c.aff+=3;S.M.yarigai+=2;S.yr.mentor=(S.yr.mentor||0)+1;if(v.skill)S.T.skill[pick(SUBJ)]+=.6}else c.aff-=2;return res}}))}}
+function evShunin(){const cs=S.sc.cols.filter(c=>c.role!=='初任者');if(cs.length<2)return null;const[a,b]=shuf(cs);return{col:S.sc.cols.indexOf(a),title:'学年主任として',text:`学年会で、${a.n}先生と${b.n}先生が行事の進め方をめぐって対立している。二人とも、学年主任のあなたの顔を見た。`,ch:[
+ {t:'双方の話を聞いて、折衷案をつくる（30分）',f:()=>{addTask('office','学年の調整',30,S.date);const ok=R()<.6;[a,b].forEach(c=>c.trust+=ok?4:1);S.M.stress+=2;return ok?'時間はかかったが、二人とも「それなら」と頷いた。':'その場は収まったが、どちらも少し不満そうだった。'}},
+ {t:'経験のある方の案で進める',f:()=>{const v=a.infl>b.infl?a:b,l=v===a?b:a;v.aff+=4;l.aff-=6;return `${l.n}先生は黙ってうなずいた。職員室の空気が少し重い。`}},
+ {t:'管理職に判断を仰ぐ',f:()=>{S.sc.boss.trust-=2;return '校長の一言で決まった。「主任なんだから、まとめてほしかったな」とも言われた。'}}]}}
+const ALM=['わたし、いま委員長やってるんだよ。','新しいクラスでも、ちゃんと友達できたよ。','算数、まだ好きだよ。','あのとき話を聞いてくれたこと、覚えてる。','せんせいのクラス、たのしかったな。','こんど、ぼくの試合見にきて。'],ALMJ=['部活、がんばってます。','中学、けっこう大変です。でも、なんとかやってます。','先生に言われたこと、たまに思い出します。'];
+function evAlumni(){const cur=new Set(K().map(k=>k.n+k.g)),L=(S.alumni||[]).filter(a=>a.y<S.Y&&a.sc===S.sc.name&&!cur.has(a.n+a.g));if(!L.length)return null;const a=pick(L),now=a.gr+(S.Y-a.y),jh=now>6;
+ const text=jh?`放課後、中学校の制服を着た${a.n}さんが職員室に顔を出した。${a.y}年度に${a.gr}年生で担任した子だ。背が、ずいぶん伸びた。<br>「先生、あのね。${pick(ALMJ)}」`:`廊下で、${a.y}年度に担任した${a.n}さん（いま${now}年生）に呼び止められた。<br>「せんせい、あのね。${pick(ALM)}」`;
+ return{alum:a,title:'あの子が',text,ch:[{t:'話を聞く',f:()=>{S.M.yarigai+=6;S.M.muryoku-=3;S.M.yoyu+=3;diary(`${a.y}年度に担任した${a.n}さんが会いに来てくれた。`,'grow');return pick(['あのころの教室の匂いを、少しだけ思い出した。','あの1年が、ちゃんとこの子の中に残っている。','手を振って走っていく背中を、見えなくなるまで見ていた。'])}}]}}
+function evSeat(){return{title:'席替え',text:'月はじめ。「せんせい、席替えまだ？」と朝から何度も聞かれる。',ch:[
+ {t:'くじ引きで決める',f:()=>{S.cls.mood+=4;for(let i=0;i<10;i++){const a=ri(0,29),b=ri(0,29);if(a!==b)S.rel[a][b]+=ri(-5,8)}const h=K().filter(k=>k.hurt>=2);if(h.length&&R()<.5){h[0].hurt++;return '教室は大盛り上がり。ただ、隣になった相手を見て、一瞬表情が固まった子がいた。'}return '教室は大盛り上がり。新しい隣の子とさっそく話している。'}},
+ {t:'配慮して先生が決める（30分）',f:()=>{addTask('office','席替えの座席表づくり',30,S.date);K().forEach(k=>{if(k.hurt>=2&&k.know.includes('hurt'))k.hurt--});return '気になる子の周りを考えて座席を決めた。「えー、先生が決めたの？」という声も上がった。'}},
+ {t:'子どもたちに話し合って決めさせる',f:()=>{if(S.cls.mood>55){S.cls.mood+=3;K().forEach(k=>{if(k.goals.some(g=>g.k==='role'&&!g.done))k.goals.forEach(g=>{if(g.k==='role')g.p+=.15})});return '学級委員を中心に、ちゃんと話し合って決めた。少しだけ、大人に見えた。'}S.cls.mood-=4;return '話し合いはまとまらず、声の大きい子の意見で決まってしまった。'}}]}}
+function evNoisy(){return{title:'教室がざわつく',text:'最近、授業の始まりにざわつきが収まらない。指示が通るまでに時間がかかる。',ch:[
+ {t:'全体に強く話す',f:()=>{const ok=R()<.45;S.cls.mood+=ok?3:-3;S.yr.aps.strict=(S.yr.aps.strict||0)+1;return ok?'教室がしんとした。翌日から、少し切り替えが早くなった。':'その場は静かになった。でも、空気が冷えたのがわかった。'}},
+ {t:'学級会を開いて、子どもたちと話し合う',f:()=>{S.cls.mood+=R()<.6?6:1;K().forEach(k=>k.trust+=.5);return '「どうしたら気持ちよく授業ができる？」子どもたちから意外なほど具体的な案が出た。'}},
+ {t:'楽しい活動を授業に入れる（準備が増える）',f:()=>{S.cls.mood+=5;S.prep-=.1;S.M.hirou+=3;return 'ゲームを取り入れた授業に、子どもたちの顔が明るくなった。準備は大変だ。'}},
+ {t:'同僚に授業を見てもらう',f:()=>{const c=S.sc.cols.slice().sort((a,b)=>b.coop-a.coop)[0];c.trust+=2;S.cls.mood+=3;S.M.koritsu-=4;return `${c.n}先生が授業を見てくれた。「指示を一つずつにしてみたら？」小さな助言が効いた。`}}]}}
+function evForget(k){k.know.includes('home')||k.know.push('home');return{kids:[k.id],title:'忘れ物',text:`${k.n}さんの忘れ物が、今週だけで4回目だ。今日は体操服がない。`,ch:[
+ {t:'「次は気をつけようね」と強めに言う',f:()=>{const r=react(k,'strict',.2);eff(k,r,'strict');return rt('strict',r,k)}},
+ {t:'理由を聞いてみる',f:()=>{const r=react(k,'private',0);eff(k,r,'private');return r==='bad'?rt('private',r,k):`「…朝、だれも起きてなくて」${k.n}さんはぽつりと言った。${noteText(k,'home')}`}},
+ {t:'保護者に連絡する（15分）',f:()=>{addTask('parent',`${k.n}さんの忘れ物の件で連絡`,15,add(S.date,1),{kid:k.id});const t=k.parent.type;if(PT[t].c<0){k.parent.trust-=3;return '電話はつながらなかった。連絡帳に書いたが、返事はまだない。'}k.parent.trust+=2;return '「すみません、家でも気をつけます」と言ってもらえた。'}},
+ {t:'学校の予備を貸して、そっと様子を見る',f:()=>{k.trust+=2;k.safe+=2;return `${k.n}さんはほっとした顔で着替えに行った。根本的な解決にはなっていないけれど。`}}]}}
+
+/* ---------- おまかせ ---------- */
+function autoAct(){if(!S||S.auto<=0||S.q.length||S.phase!=='school')return;
+ const st=S.step;
+ if(st==='morning')doMorning('greet');
+ else if(st==='break')doBreak(R()<.5?'watch':'play');
+ else if(st==='lunch')doLunch('han');
+ else if(st==='after'){if(!S.prepDone){setPrep('norm');return}const t=S.tasks.filter(t=>t.cost>0&&t.due&&t.due<=add(S.date,2)).sort((a,b)=>a.due<b.due?-1:1)[0];if(t&&S.clock<19*60){doTask(t.id,'full');return}leave()}
+ else if(st==='home')doHome(S.M.hirou>55?'rest':pick(['rest','hobby','call']))}
+
+/* ---------- 入力 ---------- */
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
+ const kd=e.target.closest('[data-kid]');if(kd){S.kv=+kd.dataset.kid;renderModal();return}
+ const pk=e.target.closest('[data-pk]');if(pk){const cb=S.pk.cb,k=K()[+pk.dataset.pk];S.pk=null;cb(k);return}
+ actx();if(AU.ctx&&!AU.cur&&SC)bgm(bgmOf(SC.k));
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,[c,x,y]=a.split(':');if(c!=='ev'&&c!=='snd')sfx('tap');
+ if(c==='snd'){AU.mode=AU.mode==='all'?'se':AU.mode==='se'?'off':'all';try{localStorage.setItem('anone-snd',AU.mode)}catch(_){}if(AU.mode==='all'&&SC)bgm(bgmOf(SC.k));else stopBgm();header();return}
+ if(S&&['m','b','l','h','leave'].includes(c))S.mark=S.today.length;
+ if(c==='new'){newGame();render();return}
+ if(c==='cont'){S=load();S.q=[];S.kv=null;S.pk=null;S.tab='today';if(S.needStart)startDay();else render();return}
+ if(c==='reset'){try{localStorage.removeItem(KEY)}catch(_){}S=null;render();return}
+ const T=S.T;
+ if(c==='str'){T.strong=T.strong.includes(x)?T.strong.filter(s=>s!==x):[...T.strong,x].slice(-2);if(T.weak===x)T.weak='';keepName();render();return}
+ if(c==='weak'){T.weak=x;T.strong=T.strong.filter(s=>s!==x);keepName();render();return}
+ if(c==='char'){T.char=x;keepName();render();return}
+ if(c==='view'){T.view=x;keepName();render();return}
+ if(c==='startStudy'){keepName();if(T.strong.length<2||!T.weak){S.today=['<span class="over">得意な教科を2つ、苦手な教科を1つ選んでください。</span>'];render();return}
+  SUBJ.forEach(s=>T.skill[s]=ri(36,48)+(T.strong.includes(s)?18:0)-(T.weak===s?14:0));if(T.char==='心配性'){S.M.stress+=5}S.today=[];S.phase='study';S.round=0;render();return}
+ if(c==='st'){const e=T.ex;if(x==='r'){S.M.yoyu+=8;S.M.hirou-=8;S.L.friend+=5;S.rested=1}else{e[x]+=ri(10,16);S.M.hirou+=8}
+  S.today=[{w:'過去問の正答率が、少しずつ上がってきた。',i:'模擬面接で「なぜ教師に？」と聞かれ、言葉に詰まった。もう一度考え直した。',l:'模擬授業で、仲間から「発問がわかりにくい」と言われた。悔しいが、その通りだった。',r:'久しぶりに友達と笑った。少し頭がすっきりした。'}[x]];
+  S.round++;
+  if(S.round===2){const ok=e.w+ri(-14,14)>=60;S.exam1=ok;S.today.push(ok?'<b>1次試験</b>：会場の空気に飲まれそうになったが、手応えはあった。——数週間後、<b>1次試験通過</b>の通知が届いた。':'<b>1次試験</b>：見たことのない問題が続いた。——結果は<b>不合格</b>だった。');if(!ok){finishExam(false);return}}
+  if(S.round===4){const v=(e.i+e.l)/2+(S.rested?3:-4)+ri(-14,14);finishExam(v>=58);return}
+  render();return}
+ if(c==='sen'){S.picks=S.picks.includes(x)?S.picks.filter(p=>p!==x):[...S.picks,x].slice(-2);render();return}
+ if(c==='senDone'){if(S.picks.length<2)return;S.picks.forEach(p=>{if(p==='thesis')S.M.manzoku+=8;if(p==='vol'){T.skill.算数+=4;T.skill.国語+=4}if(p==='trip'){S.L.friend+=12;S.M.yoyu+=8}if(p==='study')SUBJ.forEach(s=>T.skill[s]+=1.5);if(p==='sport')T.skill.体育+=7});
+  S.Y=2027;genSchool();S.cls={grade:ri(1,6)};S.cls.next=S.cls.grade;S.cls.no=S.cls.nextNo=ri(1,cpg());T.shoninken=T.route==='正規';if(T.route==='講師')S.M.koritsu+=8;S.date='2027-03-25';S.phase='assign';S.today=[];render();return}
+ if(c==='toApril'){S.T.yrs=0;setupYear();render();return}
+ if(c==='apr'){S.picks=S.picks.includes(x)?S.picks.filter(p=>p!==x):[...S.picks,x].slice(-2);render();return}
+ if(c==='aprDone'){if(S.picks.length<2)return;S.picks.forEach(p=>{if(p==='room')S.cls.mood+=6;if(p==='names')shuf(K()).slice(0,8).forEach(k=>reveal(k));if(p==='meet')S.sc.cols.forEach(c=>{c.trust+=4;c.met++});if(p==='plan')S.prepBank=4});
+  K().forEach(k=>k.ev=0);S.picks=[];diary(`${S.cls.grade}年${S.cls.no}組の担任として、新しい1年が始まった。`);
+  S.today=[];{let d=`${S.Y}-04-07`;while([0,6].includes(D(d).getDay()))d=add(d,1);advance(d)}S.today.unshift('<p class="grow">はじめての教室。30人の目が、いっせいにこちらを向いた。</p>');render();return}
+ if(c==='m'){doMorning(x);return}if(c==='b'){doBreak(x);return}if(c==='l'){doLunch(x);return}if(c==='h'){doHome(x);return}
+ if(c==='prep'){setPrep(x);return}if(c==='t'){doTask(+x,y);return}if(c==='chat'){chat(+x);return}if(c==='leave'){leave();return}
+ if(c==='auto'){S.auto=+x;render();return}
+ if(c==='ev'){const e=S.q[0];RX={};e.res=e.ch[+x].f();e.rx={...RX};{const v=Object.values(e.rx);if(v.length){const g=v.includes('good'),bd=!g&&v.includes('bad');sfx(g?'good':bd?'bad':'mm');gainXP(g?8:3);e.res=`<div class="rb ${g?'g':bd?'b':'m'}">${g?'通じた！':bd?'すれ違った…':'どうだろう…'}</div>`+e.res}else sfx('tick')}mc();renderModal();return}
+ if(c==='evClose'){const e=S.q.shift();mc();if(e&&e.then){e.then();return}render();return}
+ if(c==='close'){S.kv=null;render();return}
+ if(c==='focus'){const k=K()[+x];if(!k.focus&&K().filter(z=>z.focus).length>=5)return;k.focus=!k.focus;renderModal();return}
+ if(c==='case'){const k=K()[+x];addTask('case',`${k.n}さんのケース会議`,45,add(S.date,7),{kid:k.id});S.kv=null;render();return}
+ if(c==='pcall'){const k=K()[+x];addTask('parent',`${k.n}さんの保護者へ連絡`,20,add(S.date,3),{kid:k.id});k.parent.trust+=2;k.know.includes('parent')||k.know.push('parent');k.know.includes('home')||k.know.push('home');S.kv=null;render();return}
+ if(c==='wk'){if(S.picks.length<S.wkDays)S.picks.push(x);render();return}
+ if(c==='wkReset'){S.picks=[];render();return}
+ if(c==='wkDone'){if(S.picks.length<S.wkDays)return;const M=S.M;let fr=false;
+  S.picks.forEach(p=>{if(p==='rest'){M.hirou-=14;M.yoyu+=5}if(p==='hobby'){M.hirou-=8;M.yoyu+=8;S.L.hobby+=5}if(p==='friend'){fr=true;S.L.friend+=10;M.yoyu+=8;M.koritsu-=6;M.hirou-=4}if(p==='family'){S.L.family+=8;M.yoyu+=6;M.hirou-=6}if(p==='out'){M.yoyu+=10;M.hirou-=2}
+   if(p==='school'){reduceTop(240);M.hirou+=2;S.yr.wkw++}if(p==='prep'){S.prepBank+=3;M.hirou+=1}if(p==='study'){T.study+=2;M.hirou+=1}});
+  if(S.invite&&!fr){S.L.friend-=8;S.yr.dec++;if(S.L.friend<30)diary('友人からの連絡が、最近めっきり減った。')}
+  S.L.friend-=1;mc();advance(add(S.date,S.wkDays));return}
+ if(c==='vac'){const n=S.vac==='summer'?3:1;S.picks=S.picks.includes(x)?S.picks.filter(p=>p!==x):[...S.picks,x].slice(-n);render();return}
+ if(c==='vacDone'){const n=S.vac==='summer'?3:1;if(S.picks.length<n)return;const M=S.M;M.hirou-=10;
+  S.picks.forEach(p=>{if(p==='train')SUBJ.forEach(s=>T.skill[s]+=1.2);if(p==='study'){S.prepBank+=8;T.skill[pick(SUBJ)]+=2}if(p==='trip'){M.yoyu+=15;S.L.friend+=8}if(p==='rest'){M.hirou-=15}if(p==='work')reduceTop(400);if(p==='family'){S.L.family+=10;M.yoyu+=6}});
+  if(S.vac==='summer'&&T.shoninken){SUBJ.forEach(s=>T.skill[s]+=.6);diary('夏の初任者研修。同期と話して、悩んでいるのは自分だけではないと知った。');M.koritsu-=8}
+  mc();advance(S.vac==='summer'?`${S.Y}-09-01`:`${S.Y+1}-01-08`);return}
+ if(c==='nextYear'){nextYear();return}
+ if(c==='toJinji'){toJinji();return}if(c==='jj'){S.jj[x]=y;render();return}if(c==='jjSubmit'){jjSubmit();return}if(c==='jjOffer'){jjOffer(x==='1');return}if(c==='hen'){const J=S.jj;J.hen=x;if(J.res)J.res.hen2=x;J.henTxt={sep:'しんどそうだった関係の子どもたちを、別々のクラスに分けた。気づけていなかった関係は、名簿の上では見えなかった。',friend:'一人になりそうな子には、仲の良い子を一人ずつつけた。名簿を何度も書き直した。',bal:'学力、男女、リーダー役。どのクラスも同じくらいになるよう調整した。',any:'他の先生の案に任せた。会議は早く終わった。'}[x];S.cls.hen=x;if(x!=='any')S.M.hirou+=3;render();return}
+});
+function keepName(){const f=$('#fam'),g=$('#giv');if(f)S.T.fam=f.value.trim()||'春野';if(g)S.T.giv=g.value.trim()||'あおい'}
+function finishExam(pass){S.T.route=pass?'正規':'講師';S.today.push(pass?'<b>2次試験</b>：面接では、ボランティアで出会った子の話をした。——10月、<b>合格</b>の通知が届いた。4月から、正規の教員になる。':S.exam1?'<b>2次試験</b>：模擬授業で頭が真っ白になった。——結果は<b>不合格</b>。4月からは、講師として教壇に立つことになる。':'4月からは講師として働きながら、来年もう一度挑戦することにした。');
+ diary(pass?'教員採用試験に合格した。':'教員採用試験は不合格だった。講師として教壇に立つことにした。');S.phase='senior';S.picks=[];render()}
+render();
+}
+</script>
+</body>
+</html>
